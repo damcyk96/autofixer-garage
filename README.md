@@ -1,119 +1,217 @@
 # Autofixer Garage
 
-The start screen of a driver app for Autofixer: a personal digital garage that tells you, within a few seconds of opening the app, **whether your car needs anything, what to do next, and roughly what it will cost**.
+**A service-first digital garage for Autofixer drivers: open the app and know in seconds whether your car needs anything, what to do next and what it will cost.**
 
-Built with Expo (SDK 58), React Native and TypeScript. There is no backend; the data is a local JSON file.
+[![CI](https://github.com/damcyk96/autofixer-garage/actions/workflows/ci.yml/badge.svg)](https://github.com/damcyk96/autofixer-garage/actions/workflows/ci.yml)
+![Expo SDK 58](https://img.shields.io/badge/Expo-SDK%2058-000020?logo=expo&logoColor=white)
+![React Native 0.88](https://img.shields.io/badge/React%20Native-0.88-61DAFB?logo=react&logoColor=black)
+![TypeScript 6](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-62%20passing-brightgreen)
 
-## Run it
+<p align="center"><img src="docs/media/demo.gif" alt="Demo: decision card, mark as replaced, undo, switch car, costs and history" width="300"></p>
 
-Requirements: Node 20+, Xcode with an iOS simulator, and Expo Go (installed automatically into the simulator on first run).
+## Product overview
+
+**"Mój garaż"** is the start screen of a driver app for [Autofixer](https://pl.autofixer.com/), an online car-parts shop. It is built around the driver's own car rather than a dashboard, and it answers three questions in order:
+
+1. **Does the car need attention?** The odometer and a one-line status.
+2. **What's next?** One clear next step, with the part cost and the full service cost (parts plus labour) shown separately.
+3. **What's coming?** The plan, a "road ahead" line showing replacements by distance, and a 3- or 12-month cost forecast.
+
+Each item opens a decision card: where the part is on the car, price tiers, a matching OE part number, a "Buy at Autofixer" button and a DIY guide. That is where the app connects to Autofixer's business: the parts the driver needs, at the moment they need them.
+
+The UI is in Polish, because the target market is Poland. The code and docs are in English.
+
+## Screenshots
+
+| Garage | Decision card | History | Costs |
+|:-:|:-:|:-:|:-:|
+| <img src="docs/media/garage.png" width="200"> | <img src="docs/media/decision-card.png" width="200"> | <img src="docs/media/history.png" width="200"> | <img src="docs/media/costs.png" width="200"> |
+
+| Appearance | Quick actions (iOS) | Speed dial (Android) |
+|:-:|:-:|:-:|
+| <img src="docs/media/appearance.png" width="200"> | <img src="docs/media/quick-actions-ios.png" width="200"> | <img src="docs/media/speed-dial-android.png" width="200"> |
+
+## Quick start
+
+**You need:**
+- Node 20 or newer.
+- An iOS simulator (Xcode) or an Android emulator. Expo Go installs itself on first run.
+- Or the Expo Go app on a phone.
 
 ```bash
 npm install
 npx expo start
 ```
 
-Then press `i` to open the app in the iOS simulator.
-
-Everything runs in Expo Go; no custom native build is needed. The app is designed and verified on iOS. Android should run (`a`), but it was not tested.
-
-Checks:
+Then press `i` for iOS or `a` for Android. Everything runs in Expo Go; you don't need a custom native build.
 
 ```bash
-npm test            # domain unit tests (scheduling, forecast, reducer, tips)
+npm test            # Jest, domain unit tests
 npm run typecheck   # tsc --noEmit
+npm run lint        # expo lint, including the file-naming rules
 ```
 
-## What's on the screen, and why
+**Demo reset:** long-press the active licence plate to restore the sample data, for example before recording.
 
-The home screen is built around the driver's own car, not around a dashboard. It answers three questions in order:
+## Features
 
-1. **Does the car need attention?** The odometer and a one-line status.
-2. **What's next?** One clear next step, with the part cost and the full service cost (parts plus labour) shown separately.
-3. **What's coming?** A quiet plan and a forecast (3 or 12 months). Under the car, a thin "road ahead" line places upcoming replacements by distance.
+**Garage (home tab)**
+- **Car hero:** an SVG car in your paint colour and body style.
+- **Road-ahead line:** upcoming replacements placed by distance.
+- **Odometer:** status line plus an editable reading.
+- **Next step:** the most urgent item, with the parts cost and the service cost shown separately.
+- **Quiet plan list** of everything else.
 
-Costs support the decision but never lead it, which keeps the screen useful every day rather than only when you are shopping. That is also where Autofixer's catalogue fits in naturally.
+**Odometer update**
+- Every due date, the forecast and the timeline recalculate.
+- Validated: an implausible jump is rejected, and a typo can be corrected down to the last recorded service.
 
-The app only shows what it can actually know:
+**Decision card** (bottom sheet, swipe to close)
+- Part locator on the car.
+- Price tiers for the part alone: economy, standard (recommended) and premium.
+- Labour shown on its own line, with the full service total next to it.
+- A rotating mechanic's tip.
+- **OE fitment** for the car, plus a **"Kup w Autofixer"** (Buy at Autofixer) button.
+- **DIY guide:** difficulty, time, tools and steps.
 
-- Oil, filters and fluids are scheduled from manufacturer intervals, by km or time (whichever comes first), with mileage turned into dates using your average monthly distance.
-- Wear parts such as brake pads never get a fake wear bar. The app asks you to check them, and your answer becomes the data.
+**Inspections and replacements**
+- Wear parts such as brake pads are **checked, not predicted**. Your check result ("OK" or "needs replacing") becomes the data.
 
-Tapping any item opens a decision card with:
+**Undo**
+- Every "replaced" or "checked" action shows a 7-second toast with **Cofnij** (Undo), which restores the exact previous state.
 
-- where the part sits on your car,
-- price tiers for the parts alone,
-- labour shown on a separate line,
-- a mechanic's tip that changes every time the card opens,
-- the action that updates the schedule.
+**History tab**
+- Every service grouped by year, with date and mileage.
+- Filter chips per part.
 
-Tapping the odometer updates the mileage. Every due date, the forecast and the road line recalculate, and the number counts up to the new value. The input is validated: the new reading can't be lower than the last one, and an implausible jump is rejected.
+**Costs tab**
+- 3- or 12-month forecast: totals for parts only and with service.
+- A per-item breakdown with how often each falls due and when.
 
-State is saved on the device (`expo-sqlite` key-value store), so marked replacements survive a restart. **Long-press the plate** to restore the sample data, which is handy before recording a demo.
+**More cars**
+- Several cars, switched by tapping the licence plates.
 
-## How it's built
+**Custom tasks**
+- Your own routine, e.g. "washer fluid every month", by km and/or months, with an optional cost.
 
-```
-src/
-  domain/      pure TypeScript business rules (no React): schedule, forecast, reducer, tips — unit-tested
-  data/        seed JSON + typed loader
-  state/       useGarage: wires the domain to React, memoised selectors
-  components/  presentational home-screen pieces
-  features/service-sheet/  the drawer: part locator, price tiers, tip, actions
-  theme/       design tokens, spring presets, haptics vocabulary
-```
+**Appearance**
+- Tap the car to choose the body style (liftback, estate, hatchback, SUV) and the paint (6 colours).
 
-- **Data is kept apart from the view.** Components receive plain props; all rules live in `src/domain` and are covered by 30 tests. These include the edge cases: an overdue item, a time-only interval, zero average mileage, everything OK, a flagged inspection, a single-tip pool, and invalid odometer input.
-- **Motion** uses Reanimated springs from shared presets:
-  - the car rolls in, then the content staggers in,
-  - the sheet glides open without overshoot and can be swiped closed,
-  - the sheet content staggers in and the price bars grow,
-  - the next step crossfades after you mark a part as replaced,
-  - list rows reflow smoothly,
-  - pressed items scale slightly,
-  - the odometer counts up and the forecast toggle's thumb slides.
-  
-  Reduce Motion is respected.
-- **Haptics** go through one module (`theme/haptics.ts`):
-  - medium when the sheet opens,
-  - light when it closes (by gesture or backdrop),
-  - success when you mark a part as replaced or checked, or save the mileage,
-  - a selection tick when you switch the forecast horizon.
-- **Libraries:** `@gorhom/bottom-sheet`, `react-native-reanimated`, `react-native-gesture-handler`, `expo-haptics`, `react-native-svg` (for the car), `expo-sqlite` (persistence), and Montserrat as the brand typeface.
-- **Brand:** Autofixer's navy and orange are the starting point, not a rigid system. Orange appears only as an accent.
+**Quick actions, native to each platform**
+- **iOS:** a "+" button that opens the system action sheet.
+- **Android:** a Material speed-dial FAB. The hardware Back button closes it.
+- **Actions:** update mileage, log a completed service, add a custom task.
+
+**Navigation**
+- Native tab bar through Expo Router: Liquid Glass on iOS, Material on Android.
+
+**Feel**
+- Reanimated springs everywhere, with no overshoot on sheets.
+- Haptics: open/close, success, selection.
+- Reduce Motion is respected.
+
+**Persistence**
+- State is saved on the device and is there after a restart.
+
+**Splash screen and app icon**
+- One mark for both: the car from the app on its "road ahead" line, with the orange "today" dot, on the app's dark background.
+- The splash stays up until the fonts are loaded, then fades out, so the first frame is the finished garage.
+
+## Product decisions
+
+- **Service-first.** Of three concepts explored, this one was chosen over a budget-first concept and a parts-catalogue concept. The screen should be useful every day, not only when the driver is shopping. Costs support the decision but don't lead it.
+- **Never pretend to know wear.** The app can't know how worn your brake pads are, so it shows no "% wear" bar. Wear items are inspection prompts, and the driver's answer becomes the data.
+- **Part cost and service cost are always separate.** The driver decides between doing the job themselves and going to a garage.
+- **The car is the hero; orange is an accent.** The premium, dark "garage in the evening" direction takes after OEM car apps. Orange appears only where action is needed.
+- **Platform-native quick actions.** A FAB follows Material Design, so only Android gets one. iOS uses an action sheet, as Apple's Human Interface Guidelines suggest.
+
+## Technical decisions
+
+- **Expo Router with native tabs** (`expo-router/native-tabs`): routes live in `src/app`, screens in `src/screens`.
+- **Domain logic stays apart from the UI.** `src/domain` is plain TypeScript with no React. It covers scheduling, the forecast, the timeline, odometer rules, custom-task parsing and the reducers, and it is unit-tested.
+- **Fleet reducer.** `FleetState` holds several cars. Garage actions are delegated to the active car, and an action that changes nothing returns the same object.
+- **History events store a snapshot.** Each event keeps the item's previous state, so undo restores it exactly. Undo is allowed only for the latest event of an item that still exists.
+- **Persistence:** the `expo-sqlite` key-value store.
+  - It is read synchronously on start, so there is no flash of sample data.
+  - Stored data is checked on load, and invalid data falls back to the seed.
+- **Sheets:** `@gorhom/bottom-sheet`, with a sticky footer for the actions.
+- **Motion:** Reanimated 4, with shared spring presets. Sheets use critical damping, so they don't overshoot.
+- **The car is SVG** (`react-native-svg`). It has 4 body shapes in one viewBox, and the wheels sit in the same place on all of them, so part markers line up on every body.
+- **One component per file, and component files are PascalCase.** ESLint enforces this with `react/no-multi-comp` and a small local `file-naming` rule.
+- **No backend.** A JSON seed (`src/data/garage.json`) with two cars, their service items and history.
 
 ## AI workflow
 
-The whole project was built in one Claude Code session (desktop app). The exported session is attached separately.
+Built in pair-programming sessions with Claude Code, with every product decision kept for me.
 
-- **Discovery.** I started with a structured brainstorming session; the agent was told not to make product decisions without me. It read Autofixer's website through the Chrome MCP to understand the business: a parts shop with VIN matching and fast delivery. It proposed three product concepts and then three static mockups of the chosen visual direction. I chose "My garage". I steered it towards a service-first framing over a budget-first one and asked for several changes:
-  - separate inspection items from replacements, so we never claim to know brake-pad wear,
-  - split part cost from full service cost,
-  - make the forecast take mileage into account,
-  - use a premium, car-centric direction inspired by OEM apps instead of a dashboard.
-- **Planning.** I had the agent pull in and review three external skills (`writing-plans`, Expo's `expo-native-ui`, `verification-before-completion`) and asked it to adapt them to a 2-hour scope rather than follow them blindly. The plan went to me for approval before any code was written.
-- **Implementation.**
-  - The domain was written test-first.
-  - The UI was checked in the iOS simulator after every task through the simulator tool: screenshots, taps, swipes and accessibility-tree reads.
-  - Every feature was committed separately.
-- **What I checked and corrected:** the product decisions above, the information hierarchy, and the visual direction, chosen from the mockups.
-- **What the agent caught and fixed during verification:**
-  - a misplaced part marker,
-  - a half-width button,
-  - CSS gradients that don't work in Expo Go,
-  - a third-party Reanimated warning traced to the bottom-sheet library.
+- **Discovery:** a brainstorming skill, one question at a time. It produced three concepts and static mockups before any code.
+- **Planning:** I had the agent read each skill before installing it and use it critically: `writing-plans`, `expo-native-ui` / `building-native-ui` and `verification-before-completion`.
+- **Building:** domain logic was written test-first. The UI was checked in the iOS simulator and the Android emulator after each step, through simulator tooling.
+- **Review:** [`ponytail-audit`](https://www.ui-skills.com/skills/dietrichgebert/ponytail-audit) ran as a read-only code review.
+
+The full process, from discovery to the iterations, is in **[docs/AI_WORKFLOW.md](docs/AI_WORKFLOW.md)**. The shot list for the demo recording is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). The exported session is attached separately.
+
+## Human review
+
+Places where I overruled or steered the AI:
+
+- **No "% wear" for parts.** An early concept showed brake-pad wear. I rejected it because the app can't know wear, and inspection items came out of that decision.
+- **Less bounce.** The bottom sheet's spring overshoot felt excessive, so it now runs with critical damping.
+- **File conventions.** I asked for PascalCase component files and one component per file. The result was a refactor of 31 files, 10 extracted components and a lint rule so it stays that way.
+- **Scope.** The AI recommended three extra features. I chose all six: history, fitment, multiple cars, DIY guides, undo and custom tasks.
+- **Audit triage.** From the audit, I chose to fix only the must-fix (a mistyped odometer reading couldn't be corrected) and to leave the rest as documented limitations.
+- **Process rules.** The agent had to analyse skills before installing them and couldn't use paid actions (e.g. Figma AI credits) without permission. It also had to discuss product and technical decisions with me first.
+
+## Verification
+
+| Check | Result |
+|---|---|
+| Jest (domain) | **62 tests, 8 suites, all passing** |
+| `tsc --noEmit` | clean |
+| `expo lint` | clean, including the naming and one-component rules |
+| iOS | checked manually in the simulator (iPhone 17 Pro Max, Expo Go) |
+| Android | checked manually in the emulator (Pixel 8, Expo Go) |
+
+The tests cover scheduling (overdue, time-only intervals, zero mileage, flagged inspections), the forecast, the km timeline, the reducers (history, undo rules, custom items, appearance), the fleet reducer, odometer validation and custom-task parsing.
+
+CI ([`ci.yml`](.github/workflows/ci.yml)) runs the typecheck, lint and tests on every push.
+
+## Known limitations
+
+These are deliberate for a demo scope:
+
+- Prices, service intervals and OE part numbers are **illustrative**.
+- "Kup w Autofixer" opens the Autofixer homepage, because there is no public deep link to a specific part.
+- There is no backend, account or sync. Everything stays on the device.
+- Due dates for mileage-based items come from a fixed **average monthly mileage**; the app doesn't learn it from your updates.
+- When the stored data's version changes, the old local data is **discarded**; there are no migrations.
+- "Today" is set when the app launches, so an app left open past midnight keeps the previous day until restart.
+- Adding months at the end of a month can roll into the next one (31 Aug + 6 months → 3 Mar).
+- There are no reminders or push notifications.
+- The UI is in Polish only.
+- Haptics can't be verified in the simulator.
+- Expo Go shows its own loading screen instead of the app's splash; the splash (`expo-splash-screen` config plugin) appears in development and production builds. `.npmrc` sets `legacy-peer-deps`, because expo-router's `react-dom` peer pins a newer React than SDK 58 ships.
+
+## Project structure
+
+```
+src/
+  app/            Expo Router routes: root layout + (tabs) garage / history / costs
+  screens/        HomeScreen, HistoryScreen, CostsScreen
+  components/     shared UI (CarHero, CarIllustration, PlanList, SpeedDial, UndoToast, …)
+  features/       bottom sheets with their own parts: service-sheet, odometer-sheet,
+                  custom-item-sheet, item-picker-sheet, appearance-sheet
+  domain/         pure TypeScript rules + __tests__ (schedule, forecast, timeline, reducers, odometer)
+  state/          GarageProvider, useGarage, storage (expo-sqlite kv-store)
+  data/           garage.json seed + loader
+  theme/          design tokens, spring presets, haptics
+  utils/          formatting, layout helpers
+```
 
 ## Code conventions
 
 - **One React component per file**, and the file is named after it in PascalCase (`CarHero.tsx`). Small helpers live next to their parent (`features/service-sheet/TierBar.tsx`).
 - Non-component modules (domain logic, hooks, utils, data) are kebab-case `.ts` (`garage-reducer.ts`, `use-garage.ts`). Feature folders are kebab-case too.
 - Routes in `src/app` follow Expo Router naming (`(tabs)/history.tsx`), since file names there are URLs.
-- Both rules are enforced by `npx expo lint`: `react/no-multi-comp` and a small local `file-naming` rule in `eslint.config.js`.
-
-## What I'd do next
-
-- **Real car imagery** matched to the selected model, plus product photos from the catalogue in the decision card.
-- **"Buy this part" from the decision card**, linked to the Autofixer catalogue with VIN-verified fitment.
-- **Several cars** in the garage, with a swipe between them.
-- **Service history** for each part: what was replaced, when, and at what mileage.
-- **Learning the average monthly distance** from odometer updates instead of storing a fixed value.
+- `npx expo lint` enforces both rules, through `react/no-multi-comp` and a small local `file-naming` rule in `eslint.config.js`.
