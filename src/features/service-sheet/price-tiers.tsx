@@ -1,10 +1,10 @@
 import { useEffect } from 'react';
 import { Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
 import type { PriceRange, PriceTiers, TierKey } from '@/domain/types';
 import { formatPriceRange } from '@/utils/format';
-import { springs, stagger } from '@/theme/motion';
+import { glide, stagger } from '@/theme/motion';
 import { colors, fonts, space, type } from '@/theme/tokens';
 
 const TIERS: { key: TierKey; label: string }[] = [
@@ -18,7 +18,7 @@ const RECOMMENDED: TierKey = 'standard';
 function TierBar({ fraction, highlighted, delay }: { fraction: number; highlighted: boolean; delay: number }) {
   const progress = useSharedValue(0);
   useEffect(() => {
-    progress.value = withDelay(delay, withSpring(fraction, springs.gentle));
+    progress.value = withDelay(delay, withTiming(fraction, glide));
   }, [delay, fraction, progress]);
   const fill = useAnimatedStyle(() => ({ width: `${Math.max(progress.value, 0) * 100}%` }));
 
