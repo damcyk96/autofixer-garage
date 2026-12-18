@@ -30,7 +30,7 @@ The home screen is built around the driver's own car, not around a dashboard. It
 
 1. **Does the car need attention?** The odometer and a one-line status.
 2. **What's next?** One clear next step, with the part cost and the full service cost (parts plus labour) shown separately.
-3. **What's coming?** A quiet plan and a 12-month forecast.
+3. **What's coming?** A quiet plan and a forecast (3 or 12 months). Under the car, a thin "road ahead" line places upcoming replacements by distance.
 
 Costs support the decision but never lead it, which keeps the screen useful every day rather than only when you are shopping. That is also where Autofixer's catalogue fits in naturally.
 
@@ -47,6 +47,10 @@ Tapping any item opens a decision card with:
 - a mechanic's tip that changes every time the card opens,
 - the action that updates the schedule.
 
+Tapping the odometer updates the mileage. Every due date, the forecast and the road line recalculate, and the number counts up to the new value. The input is validated: the new reading can't be lower than the last one, and an implausible jump is rejected.
+
+State is saved on the device (`expo-sqlite` key-value store), so marked replacements survive a restart. **Long-press the plate** to restore the sample data, which is handy before recording a demo.
+
 ## How it's built
 
 ```
@@ -59,21 +63,23 @@ src/
   theme/       design tokens, spring presets, haptics vocabulary
 ```
 
-- **Data is kept apart from the view.** Components receive plain props; all rules live in `src/domain` and are covered by 21 tests. These include the edge cases: an overdue item, a time-only interval, zero average mileage, everything OK, a flagged inspection, and a single-tip pool.
+- **Data is kept apart from the view.** Components receive plain props; all rules live in `src/domain` and are covered by 30 tests. These include the edge cases: an overdue item, a time-only interval, zero average mileage, everything OK, a flagged inspection, a single-tip pool, and invalid odometer input.
 - **Motion** uses Reanimated springs from shared presets:
   - the car rolls in, then the content staggers in,
-  - the sheet springs open and can be swiped closed,
+  - the sheet glides open without overshoot and can be swiped closed,
   - the sheet content staggers in and the price bars grow,
   - the next step crossfades after you mark a part as replaced,
   - list rows reflow smoothly,
-  - pressed items scale slightly.
+  - pressed items scale slightly,
+  - the odometer counts up and the forecast toggle's thumb slides.
   
   Reduce Motion is respected.
 - **Haptics** go through one module (`theme/haptics.ts`):
   - medium when the sheet opens,
   - light when it closes (by gesture or backdrop),
-  - success when you mark a part as replaced or checked.
-- **Libraries:** `@gorhom/bottom-sheet`, `react-native-reanimated`, `react-native-gesture-handler`, `expo-haptics`, `react-native-svg` (for the car), and Montserrat as the brand typeface.
+  - success when you mark a part as replaced or checked, or save the mileage,
+  - a selection tick when you switch the forecast horizon.
+- **Libraries:** `@gorhom/bottom-sheet`, `react-native-reanimated`, `react-native-gesture-handler`, `expo-haptics`, `react-native-svg` (for the car), `expo-sqlite` (persistence), and Montserrat as the brand typeface.
 - **Brand:** Autofixer's navy and orange are the starting point, not a rigid system. Orange appears only as an accent.
 
 ## AI workflow
@@ -99,10 +105,8 @@ The whole project was built in one Claude Code session (desktop app). The export
 
 ## What I'd do next
 
-- **Odometer update:** tap the number to enter the current mileage, with a rolling-digit animation (the reducer and its tests already support it).
-- **Forecast toggle** between 3 and 12 months.
-- **Persistence**, with `expo-sqlite/kv-store`, so that marked replacements survive a restart.
 - **Real car imagery** matched to the selected model, plus product photos from the catalogue in the decision card.
 - **"Buy this part" from the decision card**, linked to the Autofixer catalogue with VIN-verified fitment.
-- **A km timeline under the car** showing upcoming services along the road.
-- **Android verification** and tuning (Material patterns, haptics parity).
+- **Several cars** in the garage, with a swipe between them.
+- **Service history** for each part: what was replaced, when, and at what mileage.
+- **Learning the average monthly distance** from odometer updates instead of storing a fixed value.

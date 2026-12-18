@@ -2,6 +2,7 @@ import type { BottomSheetModal } from '@gorhom/bottom-sheet';
 import { useRef, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CarHero } from '@/components/car-hero';
 import { ForecastLine } from '@/components/forecast-line';
@@ -33,6 +34,9 @@ export function HomeScreen() {
   const { vehicle, schedules, nextStep, attentionCount, forecast, timeline, today } = garage;
   const [openItemId, setOpenItemId] = useState<string | null>(null);
   const odometerSheet = useRef<BottomSheetModal>(null);
+  const insets = useSafeAreaInsets();
+  // iOS insets the ScrollView automatically; Android needs the status bar height explicitly.
+  const topInset = process.env.EXPO_OS === 'ios' ? 0 : insets.top;
 
   const rest = schedules.filter((s) => s.item.id !== nextStep?.item.id);
   const openSchedule = schedules.find((s) => s.item.id === openItemId) ?? null;
@@ -42,7 +46,7 @@ export function HomeScreen() {
       <ScrollView
         style={{ flex: 1, backgroundColor: colors.background }}
         contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={{ paddingHorizontal: space.screen, paddingTop: space.lg, paddingBottom: space.xxl * 2, gap: space.xl }}
+        contentContainerStyle={{ paddingHorizontal: space.screen, paddingTop: space.lg + topInset, paddingBottom: space.xxl * 2, gap: space.xl }}
       >
         <Animated.View entering={enter(-4)} style={{ gap: space.sm }}>
           <Pressable

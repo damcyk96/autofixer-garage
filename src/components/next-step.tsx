@@ -1,10 +1,10 @@
-import { SymbolView } from 'expo-symbols';
 import { Text, View } from 'react-native';
 
 import type { ItemSchedule } from '@/domain/types';
 import { addRanges, formatDueLabel, formatPriceRange } from '@/utils/format';
 import { colors, space, type } from '@/theme/tokens';
 
+import { Icon } from './icon';
 import { PressableScale } from './pressable-scale';
 
 type Props = { schedule: ItemSchedule | null; today: Date; onPress: (itemId: string) => void };
@@ -43,7 +43,7 @@ export function NextStep({ schedule, today, onPress }: Props) {
             {due.secondary ? ` · ${due.secondary}` : ''}
           </Text>
         </View>
-        <SymbolView name="chevron.right" size={14} tintColor={colors.textMuted} />
+        <Icon name="chevron.right" size={14} color={colors.textMuted} />
       </View>
       <View style={{ flexDirection: 'row', gap: space.xl, marginTop: 4 }}>
         <View style={{ gap: 2 }}>

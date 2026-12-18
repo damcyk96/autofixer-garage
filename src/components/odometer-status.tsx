@@ -1,10 +1,10 @@
-import { SymbolView } from 'expo-symbols';
 import { Text, View } from 'react-native';
 
 import { formatAttention } from '@/utils/format';
 import { colors, fonts, type } from '@/theme/tokens';
 
 import { AnimatedNumber } from './animated-number';
+import { Icon } from './icon';
 import { PressableScale } from './pressable-scale';
 
 type Props = { odometerKm: number; attentionCount: number; onEditOdometer: () => void };
@@ -24,7 +24,7 @@ export function OdometerStatus({ odometerKm, attentionCount, onEditOdometer }: P
       >
         <AnimatedNumber value={odometerKm} style={type.display} />
         <Text style={{ fontFamily: fonts.regular, fontSize: 15, color: colors.textMuted }}>km</Text>
-        <SymbolView name="pencil" size={13} tintColor={colors.textMuted} style={{ marginLeft: 2 }} />
+        <Icon name="pencil" size={13} color={colors.textMuted} />
       </PressableScale>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <View
