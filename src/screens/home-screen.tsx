@@ -1,11 +1,67 @@
-import { Text, View } from 'react-native';
+import { useState } from 'react';
+import { ScrollView, Text, View } from 'react-native';
+import Animated, { FadeInDown } from 'react-native-reanimated';
 
-import { colors, type } from '@/theme/tokens';
+import { CarHero } from '@/components/car-hero';
+import { ForecastLine } from '@/components/forecast-line';
+import { NextStep } from '@/components/next-step';
+import { OdometerStatus } from '@/components/odometer-status';
+import { PlanList } from '@/components/plan-list';
+import { Plate } from '@/components/plate';
+import type { ForecastHorizon } from '@/domain/types';
+import { useGarage } from '@/state/use-garage';
+import { springs, stagger } from '@/theme/motion';
+import { colors, space, type } from '@/theme/tokens';
+
+const ENTRY_BASE_MS = 280;
+
+function enter(index: number) {
+  return FadeInDown.delay(stagger(index, ENTRY_BASE_MS))
+    .springify()
+    .damping(springs.gentle.damping)
+    .stiffness(springs.gentle.stiffness);
+}
 
 export function HomeScreen() {
+  const [horizon] = useState<ForecastHorizon>(12);
+  const garage = useGarage(horizon);
+  const { vehicle, schedules, nextStep, attentionCount, forecast, today } = garage;
+  const [, setOpenItemId] = useState<string | null>(null);
+
+  const rest = schedules.filter((s) => s.item.id !== nextStep?.item.id);
+
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={type.heading}>Autofixer Garage</Text>
-    </View>
+    <ScrollView
+      style={{ flex: 1, backgroundColor: colors.background }}
+      contentInsetAdjustmentBehavior="automatic"
+      contentContainerStyle={{ paddingHorizontal: space.screen, paddingTop: space.lg, paddingBottom: space.xxl * 2, gap: space.xl }}
+    >
+      <Animated.View entering={enter(-4)} style={{ gap: space.sm }}>
+        <Plate number={vehicle.plate} />
+        <View style={{ gap: 2 }}>
+          <Text style={type.heading}>
+            {vehicle.make} {vehicle.model}
+          </Text>
+          <Text style={type.small}>
+            {vehicle.engine} · {vehicle.year}
+          </Text>
+        </View>
+      </Animated.View>
+
+      <CarHero />
+
+      <Animated.View entering={enter(0)}>
+        <OdometerStatus odometerKm={vehicle.odometerKm} attentionCount={attentionCount} />
+      </Animated.View>
+
+      <Animated.View entering={enter(1)}>
+        <NextStep schedule={nextStep} today={today} onPress={setOpenItemId} />
+      </Animated.View>
+
+      <Animated.View entering={enter(2)} style={{ gap: space.md }}>
+        <PlanList schedules={rest} today={today} onPress={setOpenItemId} />
+        <ForecastLine forecast={forecast} horizon={horizon} />
+      </Animated.View>
+    </ScrollView>
   );
 }
