@@ -80,4 +80,5 @@ export type GarageState = {
 export type GarageAction =
   | { type: 'markReplaced'; itemId: string; today: string }
   | { type: 'markInspected'; itemId: string; result: 'ok' | 'needsReplacement'; today: string }
-  | { type: 'updateOdometer'; km: number };
+  | { type: 'updateOdometer'; km: number }
+  | { type: 'reset'; state: GarageState };

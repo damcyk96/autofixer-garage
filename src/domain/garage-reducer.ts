@@ -32,5 +32,7 @@ export function garageReducer(state: GarageState, action: GarageAction): GarageS
       if (!Number.isFinite(km) || km < state.vehicle.odometerKm) return state;
       return { ...state, vehicle: { ...state.vehicle, odometerKm: Math.round(km) } };
     }
+    case 'reset':
+      return action.state;
   }
 }

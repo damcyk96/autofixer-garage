@@ -37,6 +37,12 @@ describe('garageReducer', () => {
     expect(state.vehicle.odometerKm).toBe(142500);
   });
 
+  it('reset replaces the whole state', () => {
+    const changed = garageReducer(seedState(), { type: 'markReplaced', itemId: 'engine-oil', today: TODAY_ISO });
+    const fresh = seedState();
+    expect(garageReducer(changed, { type: 'reset', state: fresh })).toBe(fresh);
+  });
+
   it('unknown item leaves state unchanged', () => {
     const before = seedState();
     expect(garageReducer(before, { type: 'markReplaced', itemId: 'nope', today: TODAY_ISO })).toBe(before);
