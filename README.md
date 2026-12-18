@@ -10,6 +10,8 @@
 
 <p align="center"><img src="docs/media/demo.gif" alt="Demo: decision card, mark as replaced, undo, switch car, costs and history" width="300"></p>
 
+<p align="center"><b><a href="docs/media/demo.mp4">▶ Full demo video (51 s, Polish captions)</a></b></p>
+
 ## Product overview
 
 **"Mój garaż"** is the start screen of a driver app for [Autofixer](https://pl.autofixer.com/), an online car-parts shop. It is built around the driver's own car rather than a dashboard, and it answers three questions in order:
