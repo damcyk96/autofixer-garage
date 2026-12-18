@@ -179,19 +179,28 @@ The tests cover scheduling (overdue, time-only intervals, zero mileage, flagged 
 
 CI ([`ci.yml`](.github/workflows/ci.yml)) runs the typecheck, lint and tests on every push.
 
+## What we deliberately left out
+
+Each cut keeps the demo focused on one question: *what should I do with my car next, and what will it cost?*
+
+| Cut | Why | What it would take |
+|---|---|---|
+| **Adding or removing cars** | Two seeded cars (Octavia, Yaris) show the multi-car logic. An "add car" flow needs make/model/engine lookup to be honest, and that is a product of its own. | VIN or registration lookup, a vehicle catalogue, and service plans per engine. |
+| **Backend, accounts and sync** | The task asks for local data. Everything is local JSON plus on-device storage, so the app works offline and starts instantly. | An API for fleet state, sign-in, and conflict handling between devices. |
+| **Real Autofixer catalogue, prices and cart** | There is no public API, so prices, intervals and OE numbers are illustrative. "Kup w Autofixer" opens the homepage. | Catalogue/price API, deep links to a part, fitment check by VIN. |
+| **Wear estimation (% left)** | The app can't measure brake pads. Inspection prompts are honest; a fake percentage isn't. | Real data: workshop inspection results or sensor readings. |
+| **Reminders and push notifications** | A good reminder needs a learned mileage rate and a server to schedule against. A naive one would nag. | Mileage learning from odometer updates, plus scheduled or remote notifications. |
+| **Editing or deleting past history entries** | The most recent action can be undone with "Cofnij", which covers the common mistake. Full history editing adds UI without changing the main flow. | Edit/delete on a history row, with the plan recalculated from the remaining events. |
+| **Light theme and English UI** | One premium dark look and Polish copy (the target market) instead of two half-finished variants. | Semantic colour tokens per scheme and an i18n layer. |
+| **Data migrations** | The storage key is versioned; a new version starts from seed data. Fine for a demo, not for real users. | Versioned migrations of the stored fleet state. |
+
 ## Known limitations
 
-These are deliberate for a demo scope:
+These are rough edges inside the scope above:
 
-- Prices, service intervals and OE part numbers are **illustrative**.
-- "Kup w Autofixer" opens the Autofixer homepage, because there is no public deep link to a specific part.
-- There is no backend, account or sync. Everything stays on the device.
 - Due dates for mileage-based items come from a fixed **average monthly mileage**; the app doesn't learn it from your updates.
-- When the stored data's version changes, the old local data is **discarded**; there are no migrations.
 - "Today" is set when the app launches, so an app left open past midnight keeps the previous day until restart.
 - Adding months at the end of a month can roll into the next one (31 Aug + 6 months → 3 Mar).
-- There are no reminders or push notifications.
-- The UI is in Polish only.
 - Haptics can't be verified in the simulator.
 - Expo Go shows its own loading screen instead of the app's splash; the splash (`expo-splash-screen` config plugin) appears in development and production builds. `.npmrc` sets `legacy-peer-deps`, because expo-router's `react-dom` peer pins a newer React than SDK 58 ships.
 
