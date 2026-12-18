@@ -1,3 +1,4 @@
+import { odometerFloor } from './odometer';
 import type { GarageAction, GarageState, ItemProgress, ServiceEvent, ServiceEventType, ServiceItem } from './types';
 
 function updateItem(state: GarageState, itemId: string, update: (item: ServiceItem) => ServiceItem): GarageState {
@@ -77,8 +78,10 @@ export function garageReducer(state: GarageState, action: GarageAction): GarageS
     }
     case 'updateOdometer': {
       const { km } = action;
-      if (!Number.isFinite(km) || km < state.vehicle.odometerKm) return state;
-      return { ...state, vehicle: { ...state.vehicle, odometerKm: Math.round(km) } };
+      const rounded = Math.round(km);
+      // Lower readings are allowed down to the last recorded service, so a typo can be fixed.
+      if (!Number.isFinite(km) || rounded < odometerFloor(state) || rounded === state.vehicle.odometerKm) return state;
+      return { ...state, vehicle: { ...state.vehicle, odometerKm: rounded } };
     }
     case 'updateAppearance': {
       const { paint, body } = action;

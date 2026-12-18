@@ -167,7 +167,12 @@ export function HomeScreen() {
         onRemove={garage.removeItem}
         onDismiss={() => setOpenItemId(null)}
       />
-      <OdometerSheet ref={odometerSheet} currentKm={vehicle.odometerKm} onSave={garage.updateOdometer} />
+      <OdometerSheet
+        ref={odometerSheet}
+        currentKm={vehicle.odometerKm}
+        floorKm={garage.odometerFloorKm}
+        onSave={garage.updateOdometer}
+      />
       <CustomItemSheet ref={customItemSheet} onSave={garage.addCustomItem} />
       <AppearanceSheet ref={appearanceSheet} vehicle={vehicle} onChange={garage.updateAppearance} />
       <ItemPickerSheet

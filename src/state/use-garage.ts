@@ -6,6 +6,7 @@ import { toIsoDate } from '@/domain/dates';
 import { activeCar, fleetReducer } from '@/domain/fleet-reducer';
 import { getForecast, getForecastItems } from '@/domain/forecast';
 import { canUndo as canUndoEvent } from '@/domain/garage-reducer';
+import { odometerFloor } from '@/domain/odometer';
 import { getAttentionCount, getNextStep, getSchedules } from '@/domain/schedule';
 import { getTimeline } from '@/domain/timeline';
 import type { CarBody, ForecastHorizon } from '@/domain/types';
@@ -52,6 +53,7 @@ export function useGarage(horizon: ForecastHorizon) {
     [schedules, state.vehicle, today, horizon],
   );
   const history = useMemo(() => [...state.history].reverse(), [state.history]);
+  const odometerFloorKm = useMemo(() => odometerFloor(state), [state]);
 
   /** Each returns the new history event id, so the UI can offer an undo. */
   const markReplaced = useCallback(
@@ -95,6 +97,7 @@ export function useGarage(horizon: ForecastHorizon) {
   return {
     cars: fleet.cars.map((c) => c.vehicle),
     vehicle: state.vehicle,
+    odometerFloorKm,
     today,
     schedules,
     nextStep,

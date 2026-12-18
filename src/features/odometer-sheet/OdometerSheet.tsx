@@ -17,16 +17,17 @@ import { haptics } from '@/theme/haptics';
 import { springs } from '@/theme/motion';
 import { colors, fonts, radius, space, type } from '@/theme/tokens';
 
-const ERRORS: Record<OdometerInputError, string> = {
-  empty: 'Wpisz aktualny przebieg.',
-  lower: 'Przebieg nie może być niższy niż poprzedni.',
-  tooHigh: `To więcej niż ${formatKm(MAX_ODOMETER_JUMP_KM)} od ostatniego odczytu. Sprawdź liczbę.`,
-};
+function errorMessage(error: OdometerInputError, floorKm: number): string {
+  if (error === 'empty') return 'Wpisz aktualny przebieg.';
+  if (error === 'lower') return `Najmniej ${formatKm(floorKm)} — tyle było przy ostatnim wpisie serwisowym.`;
+  return `To więcej niż ${formatKm(MAX_ODOMETER_JUMP_KM)} od ostatniego odczytu. Sprawdź liczbę.`;
+}
 
-type Props = { currentKm: number; onSave: (km: number) => void };
+/** `floorKm` lets the driver correct a mistyped reading, down to the last recorded service. */
+type Props = { currentKm: number; floorKm: number; onSave: (km: number) => void };
 
 /** Small sheet to update the mileage — every forecast depends on it. */
-export const OdometerSheet = forwardRef<BottomSheetModal, Props>(function OdometerSheet({ currentKm, onSave }, ref) {
+export const OdometerSheet = forwardRef<BottomSheetModal, Props>(function OdometerSheet({ currentKm, floorKm, onSave }, ref) {
   const insets = useSafeAreaInsets();
   const animationConfigs = useBottomSheetSpringConfigs(springs.sheet);
   const [value, setValue] = useState('');
@@ -35,7 +36,7 @@ export const OdometerSheet = forwardRef<BottomSheetModal, Props>(function Odomet
   const dismiss = () => (ref && 'current' in ref ? ref.current?.dismiss() : undefined);
 
   const save = () => {
-    const result = parseOdometerInput(value, currentKm);
+    const result = parseOdometerInput(value, currentKm, floorKm);
     if (!result.ok) {
       setError(result.error);
       return;
@@ -105,7 +106,7 @@ export const OdometerSheet = forwardRef<BottomSheetModal, Props>(function Odomet
             <Text style={{ fontFamily: fonts.regular, fontSize: 15, color: colors.textMuted }}>km</Text>
           </View>
           <Text style={{ ...type.small, color: error ? colors.accent : colors.textMuted }}>
-            {error ? ERRORS[error] : `Ostatni odczyt: ${formatNumber(currentKm)} km`}
+            {error ? errorMessage(error, floorKm) : `Ostatni odczyt: ${formatNumber(currentKm)} km · pomyłkę możesz poprawić`}
           </Text>
         </View>
 
