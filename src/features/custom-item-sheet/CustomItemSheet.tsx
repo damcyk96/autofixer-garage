@@ -2,7 +2,6 @@ import {
   BottomSheetBackdrop,
   type BottomSheetBackdropProps,
   BottomSheetModal,
-  BottomSheetTextInput,
   BottomSheetView,
   useBottomSheetSpringConfigs,
 } from '@gorhom/bottom-sheet';
@@ -10,11 +9,13 @@ import { forwardRef, useCallback, useState } from 'react';
 import { Keyboard, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { PressableScale } from '@/components/pressable-scale';
+import { PressableScale } from '@/components/PressableScale';
 import type { CustomItemError, CustomItemInput, CustomItemResult } from '@/domain/custom-item';
 import { haptics } from '@/theme/haptics';
 import { springs } from '@/theme/motion';
 import { colors, fonts, radius, space, type } from '@/theme/tokens';
+
+import { FormField } from './FormField';
 
 const EMPTY: CustomItemInput = { name: '', intervalKm: '', intervalMonths: '', cost: '' };
 
@@ -25,52 +26,6 @@ const ERRORS: Record<CustomItemError, string> = {
 };
 
 type Props = { onSave: (input: CustomItemInput) => CustomItemResult };
-
-function Field({
-  label,
-  value,
-  onChangeText,
-  placeholder,
-  numeric,
-  suffix,
-  invalid,
-}: {
-  label: string;
-  value: string;
-  onChangeText: (v: string) => void;
-  placeholder: string;
-  numeric?: boolean;
-  suffix?: string;
-  invalid?: boolean;
-}) {
-  return (
-    <View style={{ flex: 1, gap: 6 }}>
-      <Text style={{ ...type.small, color: colors.textMuted }}>{label}</Text>
-      <View
-        style={{
-          flexDirection: 'row',
-          alignItems: 'baseline',
-          borderBottomWidth: 1,
-          borderBottomColor: invalid ? colors.accent : 'rgba(255,255,255,0.18)',
-          paddingBottom: 8,
-          gap: 6,
-        }}
-      >
-        <BottomSheetTextInput
-          value={value}
-          onChangeText={onChangeText}
-          placeholder={placeholder}
-          placeholderTextColor={colors.textMuted}
-          keyboardType={numeric ? 'number-pad' : 'default'}
-          accessibilityLabel={label}
-          selectionColor={colors.accent}
-          style={{ flex: 1, fontFamily: fonts.regular, fontSize: 17, color: colors.text, padding: 0 }}
-        />
-        {suffix && <Text style={{ ...type.small, color: colors.textMuted }}>{suffix}</Text>}
-      </View>
-    </View>
-  );
-}
 
 /** Lets drivers track their own routine, e.g. washer fluid every month. */
 export const CustomItemSheet = forwardRef<BottomSheetModal, Props>(function CustomItemSheet({ onSave }, ref) {
@@ -127,7 +82,7 @@ export const CustomItemSheet = forwardRef<BottomSheetModal, Props>(function Cust
           <Text style={type.small}>Podaj kilometry, miesiące albo oba — liczy się to, co nastąpi wcześniej.</Text>
         </View>
 
-        <Field
+        <FormField
           label="Nazwa"
           value={input.name}
           onChangeText={set('name')}
@@ -135,7 +90,7 @@ export const CustomItemSheet = forwardRef<BottomSheetModal, Props>(function Cust
           invalid={errors.includes('name')}
         />
         <View style={{ flexDirection: 'row', gap: space.lg }}>
-          <Field
+          <FormField
             label="Co ile km"
             value={input.intervalKm}
             onChangeText={set('intervalKm')}
@@ -144,7 +99,7 @@ export const CustomItemSheet = forwardRef<BottomSheetModal, Props>(function Cust
             suffix="km"
             invalid={errors.includes('interval')}
           />
-          <Field
+          <FormField
             label="Co ile miesięcy"
             value={input.intervalMonths}
             onChangeText={set('intervalMonths')}
@@ -154,7 +109,7 @@ export const CustomItemSheet = forwardRef<BottomSheetModal, Props>(function Cust
             invalid={errors.includes('interval')}
           />
         </View>
-        <Field
+        <FormField
           label="Koszt (opcjonalnie)"
           value={input.cost}
           onChangeText={set('cost')}

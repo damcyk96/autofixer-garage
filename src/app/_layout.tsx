@@ -12,7 +12,7 @@ import { LogBox, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { GarageProvider } from '@/state/garage-provider';
+import { GarageProvider } from '@/state/GarageProvider';
 import { colors } from '@/theme/tokens';
 
 // @gorhom/bottom-sheet passes dependency arrays to Reanimated hooks; on native they are

@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import Animated, { FadeIn, LinearTransition } from 'react-native-reanimated';
 
-import { ScreenHeader } from '@/components/screen-header';
-import { HistoryRow } from '@/components/service-history';
+import { FilterChip } from '@/components/FilterChip';
+import { ScreenHeader } from '@/components/ScreenHeader';
+import { HistoryRow } from '@/components/HistoryRow';
 import type { ServiceEvent } from '@/domain/types';
-import { useGarageContext } from '@/state/garage-provider';
+import { useGarageContext } from '@/state/GarageProvider';
 import { haptics } from '@/theme/haptics';
-import { colors, fonts, space, type } from '@/theme/tokens';
+import { colors, space, type } from '@/theme/tokens';
 import { useTopInset } from '@/utils/use-top-inset';
 
 const ALL = 'all';
@@ -19,26 +20,6 @@ function groupByYear(events: ServiceEvent[]): [string, ServiceEvent[]][] {
     groups.set(year, [...(groups.get(year) ?? []), e]);
   }
   return [...groups.entries()];
-}
-
-function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
-      style={{
-        paddingHorizontal: 14,
-        paddingVertical: 7,
-        borderRadius: 999,
-        backgroundColor: selected ? colors.text : colors.surface,
-      }}
-    >
-      <Text style={{ fontFamily: fonts.medium, fontSize: 13, color: selected ? colors.onLight : colors.textSecondary }}>
-        {label}
-      </Text>
-    </Pressable>
-  );
 }
 
 /** Everything done to the active car, newest first, grouped by year. */
@@ -80,9 +61,9 @@ export function HistoryScreen() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: space.screen, gap: space.sm }}
         >
-          <Chip label="Wszystko" selected={active === ALL} onPress={() => choose(ALL)} />
+          <FilterChip label="Wszystko" selected={active === ALL} onPress={() => choose(ALL)} />
           {parts.map(([id, name]) => (
-            <Chip key={id} label={name} selected={active === id} onPress={() => choose(id)} />
+            <FilterChip key={id} label={name} selected={active === id} onPress={() => choose(id)} />
           ))}
         </ScrollView>
       )}

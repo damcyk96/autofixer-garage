@@ -10,7 +10,7 @@ import { forwardRef, useCallback, useState } from 'react';
 import { Keyboard, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { PressableScale } from '@/components/pressable-scale';
+import { PressableScale } from '@/components/PressableScale';
 import { MAX_ODOMETER_JUMP_KM, type OdometerInputError, parseOdometerInput } from '@/domain/odometer';
 import { formatKm, formatNumber } from '@/utils/format';
 import { haptics } from '@/theme/haptics';

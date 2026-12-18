@@ -1,1 +1,1 @@
-export { CostsScreen as default } from '@/screens/costs-screen';
+export { CostsScreen as default } from '@/screens/CostsScreen';

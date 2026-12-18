@@ -1,22 +1,14 @@
 import { ScrollView, Text, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 
-import { HorizonToggle } from '@/components/horizon-toggle';
-import { ScreenHeader } from '@/components/screen-header';
+import { CostTotal } from '@/components/CostTotal';
+import { HorizonToggle } from '@/components/HorizonToggle';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { daysBetween } from '@/domain/dates';
-import { useGarageContext } from '@/state/garage-provider';
+import { useGarageContext } from '@/state/GarageProvider';
 import { colors, space, type } from '@/theme/tokens';
 import { formatPriceRange, formatRelativeDays, plural } from '@/utils/format';
 import { useTopInset } from '@/utils/use-top-inset';
-
-function Total({ label, value }: { label: string; value: string }) {
-  return (
-    <View style={{ flex: 1, gap: 4 }}>
-      <Text style={{ ...type.small, color: colors.textMuted }}>{label}</Text>
-      <Text style={{ ...type.title, fontSize: 22, fontVariant: ['tabular-nums'] }}>{value}</Text>
-    </View>
-  );
-}
 
 /** What the coming months will cost, item by item. Parts and service always shown apart. */
 export function CostsScreen() {
@@ -39,8 +31,8 @@ export function CostsScreen() {
       <Animated.View key={`${vehicle.id}-${horizon}`} entering={FadeIn.duration(260)} style={{ gap: space.xl }}>
         <View style={{ gap: space.md }}>
           <View style={{ flexDirection: 'row', gap: space.lg }}>
-            <Total label="Same części" value={formatPriceRange(forecast.parts)} />
-            <Total label="Z serwisem" value={formatPriceRange(forecast.service)} />
+            <CostTotal label="Same części" value={formatPriceRange(forecast.parts)} />
+            <CostTotal label="Z serwisem" value={formatPriceRange(forecast.service)} />
           </View>
           <Text style={type.small}>
             {forecast.replacements === 0

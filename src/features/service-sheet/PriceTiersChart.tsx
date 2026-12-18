@@ -1,11 +1,11 @@
-import { useEffect } from 'react';
 import { Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 
 import type { PriceRange, PriceTiers, TierKey } from '@/domain/types';
 import { formatPriceRange } from '@/utils/format';
-import { glide, stagger } from '@/theme/motion';
+import { stagger } from '@/theme/motion';
 import { colors, fonts, space, type } from '@/theme/tokens';
+
+import { TierBar } from './TierBar';
 
 const TIERS: { key: TierKey; label: string }[] = [
   { key: 'economy', label: 'Ekonomiczna' },
@@ -14,22 +14,6 @@ const TIERS: { key: TierKey; label: string }[] = [
 ];
 
 const RECOMMENDED: TierKey = 'standard';
-
-function TierBar({ fraction, highlighted, delay }: { fraction: number; highlighted: boolean; delay: number }) {
-  const progress = useSharedValue(0);
-  useEffect(() => {
-    progress.value = withDelay(delay, withTiming(fraction, glide));
-  }, [delay, fraction, progress]);
-  const fill = useAnimatedStyle(() => ({ width: `${Math.max(progress.value, 0) * 100}%` }));
-
-  return (
-    <View style={{ height: 6, borderRadius: 3, backgroundColor: colors.track, overflow: 'hidden' }}>
-      <Animated.View
-        style={[{ height: 6, borderRadius: 3, backgroundColor: highlighted ? colors.accent : colors.trackFill }, fill]}
-      />
-    </View>
-  );
-}
 
 /** Part prices only, per quality tier. Labour is shown separately by the sheet. */
 export function PriceTiersChart({ tiers, baseDelay }: { tiers: PriceTiers; baseDelay: number }) {

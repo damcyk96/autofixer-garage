@@ -3,8 +3,8 @@ import { ActionSheetIOS } from 'react-native';
 import { haptics } from '@/theme/haptics';
 import { colors, radius } from '@/theme/tokens';
 
-import { Icon } from './icon';
-import { PressableScale } from './pressable-scale';
+import { Icon } from './Icon';
+import { PressableScale } from './PressableScale';
 import { QUICK_ACTIONS, type QuickAction } from './quick-actions';
 
 /** iOS: a "+" button that opens the system action sheet — the platform's own pattern instead of a FAB. */

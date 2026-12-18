@@ -9,7 +9,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { CAR_VIEWBOX, CarIllustration, carHeight } from '@/components/car-illustration';
+import { CAR_VIEWBOX, CarIllustration, carHeight } from '@/components/CarIllustration';
 import type { CarBody } from '@/domain/types';
 import { colors } from '@/theme/tokens';
 

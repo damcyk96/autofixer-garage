@@ -4,7 +4,7 @@ import type { Vehicle } from '@/domain/types';
 import { haptics } from '@/theme/haptics';
 import { space } from '@/theme/tokens';
 
-import { Plate } from './plate';
+import { Plate } from './Plate';
 
 type Props = {
   cars: Vehicle[];

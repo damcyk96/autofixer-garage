@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import { BackHandler, Pressable, Text, View } from 'react-native';
+import { BackHandler, Pressable, View } from 'react-native';
 import Animated, {
-  interpolate,
-  type SharedValue,
   useAnimatedStyle,
   useSharedValue,
   withSpring,
@@ -13,50 +11,10 @@ import { springs } from '@/theme/motion';
 import { colors, fonts, space } from '@/theme/tokens';
 
 import { QUICK_ACTIONS, type QuickAction } from './quick-actions';
+import { SpeedDialAction } from './SpeedDialAction';
 
 const FAB = 56;
 export const SPEED_DIAL_CLEARANCE = FAB + space.lg * 2;
-
-function DialAction({
-  label,
-  index,
-  progress,
-  onPress,
-}: {
-  label: string;
-  index: number;
-  progress: SharedValue<number>;
-  onPress: () => void;
-}) {
-  // The action closest to the FAB appears first.
-  const order = QUICK_ACTIONS.length - 1 - index;
-  const style = useAnimatedStyle(() => {
-    const p = interpolate(progress.value, [order * 0.12, order * 0.12 + 0.7], [0, 1], 'clamp');
-    return { opacity: p, transform: [{ translateY: (1 - p) * 16 }, { scale: 0.9 + p * 0.1 }] };
-  });
-
-  return (
-    <Animated.View style={[{ alignItems: 'flex-end' }, style]}>
-      <Pressable
-        onPress={onPress}
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        android_ripple={{ color: 'rgba(255,255,255,0.12)', borderless: false }}
-        style={{
-          paddingHorizontal: space.lg,
-          height: 44,
-          justifyContent: 'center',
-          borderRadius: 16,
-          backgroundColor: colors.surface,
-          overflow: 'hidden',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
-        }}
-      >
-        <Text style={{ fontFamily: fonts.medium, fontSize: 14, color: colors.text }}>{label}</Text>
-      </Pressable>
-    </Animated.View>
-  );
-}
 
 /** Android: Material speed dial. Actions spring out of the FAB over a dimmed screen. */
 export function SpeedDial({ onAction }: { onAction: (action: QuickAction) => void }) {
@@ -102,7 +60,7 @@ export function SpeedDial({ onAction }: { onAction: (action: QuickAction) => voi
           style={{ alignItems: 'flex-end', gap: space.md }}
         >
           {QUICK_ACTIONS.map((a, i) => (
-            <DialAction key={a.key} label={a.label} index={i} progress={progress} onPress={() => choose(a.key)} />
+            <SpeedDialAction key={a.key} label={a.label} index={i} progress={progress} onPress={() => choose(a.key)} />
           ))}
         </View>
         <Pressable

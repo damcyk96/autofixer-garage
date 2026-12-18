@@ -103,6 +103,13 @@ The whole project was built in one Claude Code session (desktop app). The export
   - CSS gradients that don't work in Expo Go,
   - a third-party Reanimated warning traced to the bottom-sheet library.
 
+## Code conventions
+
+- **One React component per file**, and the file is named after it in PascalCase (`CarHero.tsx`). Small helpers live next to their parent (`features/service-sheet/TierBar.tsx`).
+- Non-component modules (domain logic, hooks, utils, data) are kebab-case `.ts` (`garage-reducer.ts`, `use-garage.ts`). Feature folders are kebab-case too.
+- Routes in `src/app` follow Expo Router naming (`(tabs)/history.tsx`), since file names there are URLs.
+- Both rules are enforced by `npx expo lint`: `react/no-multi-comp` and a small local `file-naming` rule in `eslint.config.js`.
+
 ## What I'd do next
 
 - **Real car imagery** matched to the selected model, plus product photos from the catalogue in the decision card.

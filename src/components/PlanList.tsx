@@ -5,29 +5,10 @@ import type { ItemSchedule } from '@/domain/types';
 import { formatDueLabel } from '@/utils/format';
 import { colors, fonts, space, type } from '@/theme/tokens';
 
-import { PressableScale } from './pressable-scale';
+import { PressableScale } from './PressableScale';
+import { Tag } from './Tag';
 
 type Props = { schedules: ItemSchedule[]; today: Date; onPress: (itemId: string) => void; onAdd?: () => void };
-
-function Tag({ label }: { label: string }) {
-  return (
-    <Text
-      style={{
-        fontFamily: fonts.medium,
-        fontSize: 10,
-        color: colors.textSecondary,
-        borderWidth: 1,
-        borderColor: 'rgba(255,255,255,0.18)',
-        borderRadius: 4,
-        paddingHorizontal: 5,
-        paddingVertical: 1,
-        overflow: 'hidden',
-      }}
-    >
-      {label}
-    </Text>
-  );
-}
 
 /** Quiet list of what comes after the next step. Rows, not cards. */
 export function PlanList({ schedules, today, onPress, onAdd }: Props) {

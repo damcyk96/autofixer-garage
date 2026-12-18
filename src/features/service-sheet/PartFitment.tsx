@@ -1,7 +1,7 @@
 import { Linking, Text, View } from 'react-native';
 
-import { Icon } from '@/components/icon';
-import { PressableScale } from '@/components/pressable-scale';
+import { Icon } from '@/components/Icon';
+import { PressableScale } from '@/components/PressableScale';
 import type { PartFitment as Fitment, Vehicle } from '@/domain/types';
 import { colors, fonts, radius, space, type } from '@/theme/tokens';
 

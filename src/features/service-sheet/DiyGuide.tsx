@@ -5,29 +5,13 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 import type { DiyDifficulty, DiyGuide as Guide } from '@/domain/types';
 import { colors, fonts, space, type } from '@/theme/tokens';
 
+import { DifficultyMeter } from './DifficultyMeter';
+
 const DIFFICULTY: Record<DiyDifficulty, { label: string; hint: string }> = {
   1: { label: 'Łatwe', hint: 'Dasz radę sam, bez specjalnych narzędzi.' },
   2: { label: 'Średnie', hint: 'Do zrobienia w garażu, jeśli masz narzędzia.' },
   3: { label: 'Dla warsztatu', hint: 'Lepiej zlecić — łatwo o kosztowny błąd.' },
 };
-
-function DifficultyMeter({ level }: { level: DiyDifficulty }) {
-  return (
-    <View style={{ flexDirection: 'row', gap: 3 }}>
-      {[1, 2, 3].map((n) => (
-        <View
-          key={n}
-          style={{
-            width: 14,
-            height: 4,
-            borderRadius: 2,
-            backgroundColor: n <= level ? (level === 3 ? colors.accent : colors.text) : colors.track,
-          }}
-        />
-      ))}
-    </View>
-  );
-}
 
 /** Helps the driver judge whether to do the job themselves: difficulty, time, tools, steps. */
 export function DiyGuide({ guide }: { guide: Guide }) {

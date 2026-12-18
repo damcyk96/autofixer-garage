@@ -11,7 +11,7 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CAR_BODIES, CAR_BODY_ORDER, CAR_PAINTS } from '@/components/car-bodies';
-import { CarIllustration } from '@/components/car-illustration';
+import { CarIllustration } from '@/components/CarIllustration';
 import type { CarBody, Vehicle } from '@/domain/types';
 import { haptics } from '@/theme/haptics';
 import { springs } from '@/theme/motion';

@@ -3,9 +3,9 @@ import { Text, View } from 'react-native';
 import { formatAttention } from '@/utils/format';
 import { colors, fonts, type } from '@/theme/tokens';
 
-import { AnimatedNumber } from './animated-number';
-import { Icon } from './icon';
-import { PressableScale } from './pressable-scale';
+import { AnimatedNumber } from './AnimatedNumber';
+import { Icon } from './Icon';
+import { PressableScale } from './PressableScale';
 
 type Props = { odometerKm: number; attentionCount: number; onEditOdometer: () => void };
 

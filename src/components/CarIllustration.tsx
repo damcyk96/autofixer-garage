@@ -1,34 +1,9 @@
-import Svg, { Circle, Defs, Ellipse, G, Line, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Defs, Ellipse, Line, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import type { CarBody } from '@/domain/types';
 
 import { CAR_BODIES } from './car-bodies';
-
-const SPOKES = [0, 72, 144, 216, 288];
-
-function Wheel({ cx, cy }: { cx: number; cy: number }) {
-  return (
-    <G>
-      <Circle cx={cx} cy={cy} r={27} fill="#07090C" />
-      <Circle cx={cx} cy={cy} r={24} fill="#111418" />
-      <Circle cx={cx} cy={cy} r={16.5} fill="url(#rim)" />
-      {SPOKES.map((deg) => (
-        <Rect
-          key={deg}
-          x={cx - 1.6}
-          y={cy - 15}
-          width={3.2}
-          height={11}
-          rx={1.2}
-          fill="#5B636E"
-          transform={`rotate(${deg} ${cx} ${cy})`}
-        />
-      ))}
-      <Circle cx={cx} cy={cy} r={4} fill="#2A2F36" />
-      <Circle cx={cx} cy={cy} r={16.5} fill="none" stroke="#000" strokeOpacity={0.35} />
-    </G>
-  );
-}
+import { CarWheel } from './CarWheel';
 
 /**
  * Side-profile liftback, drawn in SVG so it stays crisp and themable.
@@ -119,8 +94,8 @@ export function CarIllustration({ width, paint = DEFAULT_PAINT, body = 'liftback
       <Path d="M58 116 A30 30 0 0 1 118 116 Z" fill="#0B0E12" />
       <Path d="M288 116 A30 30 0 0 1 348 116 Z" fill="#0B0E12" />
 
-      <Wheel cx={88} cy={116} />
-      <Wheel cx={318} cy={116} />
+      <CarWheel cx={88} cy={116} />
+      <CarWheel cx={318} cy={116} />
     </Svg>
   );
 }

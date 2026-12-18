@@ -1,1 +1,1 @@
-export { HistoryScreen as default } from '@/screens/history-screen';
+export { HistoryScreen as default } from '@/screens/HistoryScreen';

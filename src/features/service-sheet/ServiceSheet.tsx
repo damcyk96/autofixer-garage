@@ -12,20 +12,20 @@ import { Alert, Text, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { PressableScale } from '@/components/pressable-scale';
-import { HistoryRow } from '@/components/service-history';
+import { HistoryRow } from '@/components/HistoryRow';
 import type { ItemSchedule, ServiceEvent, Vehicle } from '@/domain/types';
 import { pickTip } from '@/domain/tips';
 import { addRanges, formatDueLabel, formatPriceRange } from '@/utils/format';
 import { haptics } from '@/theme/haptics';
 import { springs, stagger } from '@/theme/motion';
-import { colors, fonts, radius, space, type } from '@/theme/tokens';
+import { colors, radius, space, type } from '@/theme/tokens';
 
-import { DiyGuide } from './diy-guide';
-import { MechanicTip } from './mechanic-tip';
-import { PartFitment } from './part-fitment';
-import { PartLocator } from './part-locator';
-import { PriceTiersChart } from './price-tiers';
+import { DiyGuide } from './DiyGuide';
+import { MechanicTip } from './MechanicTip';
+import { PartFitment } from './PartFitment';
+import { PartLocator } from './PartLocator';
+import { PriceTiersChart } from './PriceTiersChart';
+import { SheetButton } from './SheetButton';
 
 type Props = {
   schedule: ItemSchedule | null;
@@ -47,29 +47,6 @@ function appear(index: number) {
     .springify()
     .damping(springs.gentle.damping)
     .stiffness(springs.gentle.stiffness);
-}
-
-function SheetButton({ label, onPress, variant }: { label: string; onPress: () => void; variant: 'primary' | 'secondary' }) {
-  const primary = variant === 'primary';
-  return (
-    <PressableScale
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      containerStyle={{ flex: 1 }}
-      style={{
-        alignItems: 'center',
-        paddingVertical: 15,
-        borderRadius: radius.md,
-        borderCurve: 'continuous',
-        backgroundColor: primary ? colors.text : colors.sheet,
-        borderWidth: primary ? 0 : 1,
-        borderColor: 'rgba(255,255,255,0.18)',
-      }}
-    >
-      <Text style={{ fontFamily: fonts.semibold, fontSize: 15, color: primary ? colors.onLight : colors.text }}>{label}</Text>
-    </PressableScale>
-  );
 }
 
 /** Decision card for one service item: where it is, what it costs, whether to DIY, and the action. */

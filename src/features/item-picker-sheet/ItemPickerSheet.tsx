@@ -9,7 +9,7 @@ import { forwardRef, useCallback } from 'react';
 import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { PressableScale } from '@/components/pressable-scale';
+import { PressableScale } from '@/components/PressableScale';
 import type { ItemSchedule } from '@/domain/types';
 import { formatDueLabel } from '@/utils/format';
 import { haptics } from '@/theme/haptics';

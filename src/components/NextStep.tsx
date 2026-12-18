@@ -4,8 +4,8 @@ import type { ItemSchedule } from '@/domain/types';
 import { addRanges, formatDueLabel, formatPriceRange } from '@/utils/format';
 import { colors, space, type } from '@/theme/tokens';
 
-import { Icon } from './icon';
-import { PressableScale } from './pressable-scale';
+import { Icon } from './Icon';
+import { PressableScale } from './PressableScale';
 
 type Props = { schedule: ItemSchedule | null; today: Date; onPress: (itemId: string) => void };
 
