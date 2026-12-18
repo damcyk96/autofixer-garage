@@ -1,0 +1,143 @@
+{
+  "vehicle": {
+    "id": "octavia",
+    "make": "Skoda",
+    "model": "Octavia",
+    "engine": "1.5 TSI",
+    "year": 2019,
+    "plate": "WX 4821K",
+    "odometerKm": 141800,
+    "avgMonthlyKm": 1400
+  },
+  "items": [
+    {
+      "id": "engine-oil",
+      "name": "Olej i filtr oleju",
+      "kind": "replace",
+      "partSpec": "5W-30 VW 504.00 · 4,3 l + filtr",
+      "image": "oil",
+      "intervalKm": 15000,
+      "intervalMonths": 12,
+      "lastReplacedKm": 128000,
+      "lastReplacedDate": "2026-06-01",
+      "priceTiers": {
+        "economy": { "min": 140, "max": 170 },
+        "standard": { "min": 180, "max": 220 },
+        "premium": { "min": 230, "max": 260 }
+      },
+      "laborCost": { "min": 100, "max": 120 },
+      "tips": [
+        "Sprawdzaj poziom oleju co drugie tankowanie — silniki TSI potrafią go dolewać.",
+        "Wymieniaj olej na ciepłym silniku: spłynie szybciej i zabierze więcej zanieczyszczeń.",
+        "Przy wymianie zawsze nowa podkładka korka spustowego — kosztuje grosze, oszczędza wycieki.",
+        "Sprawdź normę VW 504.00 na etykiecie, a nie tylko lepkość 5W-30."
+      ]
+    },
+    {
+      "id": "cabin-filter",
+      "name": "Filtr kabinowy",
+      "kind": "replace",
+      "partSpec": "Węglowy, z warstwą antyalergiczną",
+      "image": "cabin-filter",
+      "intervalKm": 15000,
+      "intervalMonths": 12,
+      "lastReplacedKm": 133000,
+      "lastReplacedDate": "2026-04-10",
+      "priceTiers": {
+        "economy": { "min": 40, "max": 60 },
+        "standard": { "min": 70, "max": 90 },
+        "premium": { "min": 110, "max": 140 }
+      },
+      "laborCost": { "min": 40, "max": 60 },
+      "tips": [
+        "Filtr węglowy zatrzymuje też zapachy — różnicę czuć w korku.",
+        "Parujące szyby zimą to często znak zapchanego filtra kabinowego.",
+        "Wymiana zajmuje ok. 10 minut — filtr jest za schowkiem pasażera."
+      ]
+    },
+    {
+      "id": "air-filter",
+      "name": "Filtr powietrza",
+      "kind": "replace",
+      "partSpec": "Wkład filtra silnika",
+      "image": "air-filter",
+      "intervalKm": 30000,
+      "intervalMonths": 24,
+      "lastReplacedKm": 118000,
+      "lastReplacedDate": "2025-02-15",
+      "priceTiers": {
+        "economy": { "min": 50, "max": 70 },
+        "standard": { "min": 80, "max": 110 },
+        "premium": { "min": 120, "max": 150 }
+      },
+      "laborCost": { "min": 30, "max": 50 },
+      "tips": [
+        "Jeździsz po szutrze lub w pyle? Skróć interwał o połowę.",
+        "Nie przedmuchuj starego filtra sprężonym powietrzem — uszkodzisz włókninę."
+      ]
+    },
+    {
+      "id": "brake-fluid",
+      "name": "Płyn hamulcowy",
+      "kind": "replace",
+      "partSpec": "DOT 4 · 1 l",
+      "image": "brake-fluid",
+      "intervalMonths": 24,
+      "lastReplacedKm": 112000,
+      "lastReplacedDate": "2025-03-01",
+      "priceTiers": {
+        "economy": { "min": 30, "max": 40 },
+        "standard": { "min": 45, "max": 60 },
+        "premium": { "min": 70, "max": 90 }
+      },
+      "laborCost": { "min": 120, "max": 160 },
+      "tips": [
+        "Płyn hamulcowy chłonie wodę z powietrza — dlatego wymienia się go co 2 lata, niezależnie od przebiegu.",
+        "Miękki pedał hamulca po długim zjeździe to sygnał, by sprawdzić płyn."
+      ]
+    },
+    {
+      "id": "spark-plugs",
+      "name": "Świece zapłonowe",
+      "kind": "replace",
+      "partSpec": "Komplet 4 szt., irydowe",
+      "image": "spark-plugs",
+      "intervalKm": 60000,
+      "intervalMonths": 48,
+      "lastReplacedKm": 98000,
+      "lastReplacedDate": "2023-09-01",
+      "priceTiers": {
+        "economy": { "min": 120, "max": 160 },
+        "standard": { "min": 180, "max": 240 },
+        "premium": { "min": 260, "max": 340 }
+      },
+      "laborCost": { "min": 150, "max": 200 },
+      "tips": [
+        "Wkręcaj świece na zimnym silniku i z kluczem dynamometrycznym.",
+        "Szarpanie przy przyspieszaniu bywa pierwszym objawem zużytych świec."
+      ]
+    },
+    {
+      "id": "front-brake-pads",
+      "name": "Klocki hamulcowe przód",
+      "kind": "inspect",
+      "partSpec": "Komplet na oś przednią",
+      "image": "brake-pads",
+      "typicalLifeKm": { "min": 30000, "max": 60000 },
+      "checkEveryKm": 15000,
+      "lastReplacedKm": 104000,
+      "lastReplacedDate": "2024-05-20",
+      "priceTiers": {
+        "economy": { "min": 90, "max": 130 },
+        "standard": { "min": 150, "max": 210 },
+        "premium": { "min": 240, "max": 320 }
+      },
+      "laborCost": { "min": 120, "max": 180 },
+      "tips": [
+        "Klocki wymieniaj zawsze parami na osi — inaczej auto będzie ściągać.",
+        "Pisk przy lekkim hamowaniu to często wskaźnik zużycia — pora zajrzeć przez felgę.",
+        "Grubość okładziny poniżej 3 mm oznacza wymianę."
+      ]
+    }
+  ]
+}
