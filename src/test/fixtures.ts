@@ -1,12 +1,17 @@
 import seed from '@/data/garage.json';
-import type { GarageState, ServiceItem } from '@/domain/types';
+import type { FleetState, GarageState, ServiceItem } from '@/domain/types';
 
 /** Fixed "today" so schedules are deterministic. */
 export const TODAY = new Date(2026, 11, 18);
 export const TODAY_ISO = '2026-12-18';
 
+export function seedFleet(): FleetState {
+  return structuredClone(seed) as FleetState;
+}
+
+/** The first sample car (Skoda Octavia); most rules are tested against it. */
 export function seedState(): GarageState {
-  return structuredClone(seed) as GarageState;
+  return seedFleet().cars[0]!;
 }
 
 export function item(state: GarageState, id: string): ServiceItem {

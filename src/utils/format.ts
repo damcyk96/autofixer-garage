@@ -74,3 +74,12 @@ export function formatAttention(count: number): string {
   if (count === 0) return 'Wszystko w porządku';
   return `${count} ${plural(count, 'rzecz wymaga', 'rzeczy wymagają', 'rzeczy wymaga')} uwagi`;
 }
+
+const MONTHS_SHORT = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+
+/** '2026-06-01' → '1 cze 2026'. */
+export function formatDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return iso;
+  return `${d} ${MONTHS_SHORT[m - 1]} ${y}`;
+}

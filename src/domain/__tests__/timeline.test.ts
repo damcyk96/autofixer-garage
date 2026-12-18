@@ -30,7 +30,7 @@ describe('getTimeline', () => {
       type: 'markInspected',
       itemId: 'front-brake-pads',
       result: 'needsReplacement',
-      today: TODAY_ISO,
+      today: TODAY_ISO, eventId: 'e',
     });
     const t = getTimeline(getSchedules(state, TODAY), state.vehicle, TODAY, 12);
     expect(t.marks[0]).toMatchObject({ itemId: 'front-brake-pads', kmAhead: 0 });

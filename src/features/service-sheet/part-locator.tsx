@@ -26,7 +26,7 @@ const DOT = 10;
 const HALO = 34;
 
 /** The drawer's image: your car, with the part's location pulsing in the accent colour. */
-export function PartLocator({ image, width }: { image: string; width: number }) {
+export function PartLocator({ image, width, paint }: { image: string; width: number; paint?: string }) {
   const height = carHeight(width);
   const location = PART_LOCATIONS[image];
   const pulse = useSharedValue(0);
@@ -49,7 +49,7 @@ export function PartLocator({ image, width }: { image: string; width: number }) 
 
   return (
     <View style={{ width, height }} accessibilityLabel="Położenie części w samochodzie" accessible>
-      <CarIllustration width={width} />
+      <CarIllustration width={width} paint={paint} />
       {location && (
         <>
           <Animated.View

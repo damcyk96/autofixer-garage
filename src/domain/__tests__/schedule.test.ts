@@ -53,7 +53,7 @@ describe('getSchedule — inspect items', () => {
       type: 'markInspected',
       itemId: 'front-brake-pads',
       result: 'ok',
-      today: TODAY_ISO,
+      today: TODAY_ISO, eventId: 'e',
     });
     const s = getSchedule(item(state, 'front-brake-pads'), state.vehicle, TODAY);
     expect(s.status).toBe('ok');
@@ -65,7 +65,7 @@ describe('getSchedule — inspect items', () => {
       type: 'markInspected',
       itemId: 'front-brake-pads',
       result: 'needsReplacement',
-      today: TODAY_ISO,
+      today: TODAY_ISO, eventId: 'e',
     });
     const next = getNextStep(getSchedules(state, TODAY));
     expect(next?.item.id).toBe('front-brake-pads');

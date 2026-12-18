@@ -22,7 +22,7 @@ function Spotlight({ width }: { width: number }) {
 }
 
 /** The car is the hero: it rolls in once, under a soft spotlight. */
-export function CarHero() {
+export function CarHero({ paint }: { paint?: string }) {
   const { width } = useWindowDimensions();
   const carWidth = width - space.screen * 2 + 16;
 
@@ -37,7 +37,7 @@ export function CarHero() {
           .stiffness(springs.gentle.stiffness)
           .withInitialValues({ opacity: 0, transform: [{ translateX: 80 }] })}
       >
-        <CarIllustration width={carWidth} />
+        <CarIllustration width={carWidth} paint={paint} />
       </Animated.View>
     </View>
   );

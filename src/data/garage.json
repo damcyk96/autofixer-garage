@@ -1,142 +1,761 @@
 {
-  "vehicle": {
-    "id": "octavia",
-    "make": "Skoda",
-    "model": "Octavia",
-    "engine": "1.5 TSI",
-    "year": 2019,
-    "plate": "WX 4821K",
-    "odometerKm": 141800,
-    "avgMonthlyKm": 1400
-  },
-  "items": [
+  "activeCarId": "octavia",
+  "cars": [
     {
-      "id": "engine-oil",
-      "name": "Olej i filtr oleju",
-      "kind": "replace",
-      "partSpec": "5W-30 VW 504.00 · 4,3 l + filtr",
-      "image": "oil",
-      "intervalKm": 15000,
-      "intervalMonths": 12,
-      "lastReplacedKm": 128000,
-      "lastReplacedDate": "2026-06-01",
-      "priceTiers": {
-        "economy": { "min": 140, "max": 170 },
-        "standard": { "min": 180, "max": 220 },
-        "premium": { "min": 230, "max": 260 }
+      "vehicle": {
+        "id": "octavia",
+        "make": "Skoda",
+        "model": "Octavia",
+        "engine": "1.5 TSI",
+        "year": 2019,
+        "plate": "WX 4821K",
+        "odometerKm": 141800,
+        "avgMonthlyKm": 1400,
+        "paint": "#C3C8D0"
       },
-      "laborCost": { "min": 100, "max": 120 },
-      "tips": [
-        "Sprawdzaj poziom oleju co drugie tankowanie — silniki TSI potrafią go dolewać.",
-        "Wymieniaj olej na ciepłym silniku: spłynie szybciej i zabierze więcej zanieczyszczeń.",
-        "Przy wymianie zawsze nowa podkładka korka spustowego — kosztuje grosze, oszczędza wycieki.",
-        "Sprawdź normę VW 504.00 na etykiecie, a nie tylko lepkość 5W-30."
+      "items": [
+        {
+          "id": "engine-oil",
+          "name": "Olej i filtr oleju",
+          "kind": "replace",
+          "partSpec": "5W-30 VW 504.00 · 4,3 l + filtr",
+          "image": "oil",
+          "intervalKm": 15000,
+          "intervalMonths": 12,
+          "lastReplacedKm": 128000,
+          "lastReplacedDate": "2026-06-01",
+          "priceTiers": {
+            "economy": {
+              "min": 140,
+              "max": 170
+            },
+            "standard": {
+              "min": 180,
+              "max": 220
+            },
+            "premium": {
+              "min": 230,
+              "max": 260
+            }
+          },
+          "laborCost": {
+            "min": 100,
+            "max": 120
+          },
+          "tips": [
+            "Sprawdzaj poziom oleju co drugie tankowanie — silniki TSI potrafią go dolewać.",
+            "Wymieniaj olej na ciepłym silniku: spłynie szybciej i zabierze więcej zanieczyszczeń.",
+            "Przy wymianie zawsze nowa podkładka korka spustowego — kosztuje grosze, oszczędza wycieki.",
+            "Sprawdź normę VW 504.00 na etykiecie, a nie tylko lepkość 5W-30."
+          ],
+          "diy": {
+            "difficulty": 2,
+            "minutes": 45,
+            "tools": [
+              "Klucz do filtra oleju",
+              "Klucz do korka spustowego",
+              "Miska na zużyty olej",
+              "Lejek"
+            ],
+            "steps": [
+              "Rozgrzej silnik przez kilka minut i ustaw auto na równym podłożu.",
+              "Odkręć korek spustowy, zlej olej, załóż korek z nową podkładką.",
+              "Wymień filtr oleju — uszczelkę nowego filtra posmaruj olejem.",
+              "Wlej olej, odczekaj chwilę i sprawdź poziom na bagnecie.",
+              "Zużyty olej oddaj do PSZOK lub na stację — nie wylewaj go."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "04E115561H"
+          }
+        },
+        {
+          "id": "cabin-filter",
+          "name": "Filtr kabinowy",
+          "kind": "replace",
+          "partSpec": "Węglowy, z warstwą antyalergiczną",
+          "image": "cabin-filter",
+          "intervalKm": 15000,
+          "intervalMonths": 12,
+          "lastReplacedKm": 133000,
+          "lastReplacedDate": "2026-04-10",
+          "priceTiers": {
+            "economy": {
+              "min": 40,
+              "max": 60
+            },
+            "standard": {
+              "min": 70,
+              "max": 90
+            },
+            "premium": {
+              "min": 110,
+              "max": 140
+            }
+          },
+          "laborCost": {
+            "min": 40,
+            "max": 60
+          },
+          "tips": [
+            "Filtr węglowy zatrzymuje też zapachy — różnicę czuć w korku.",
+            "Parujące szyby zimą to często znak zapchanego filtra kabinowego.",
+            "Wymiana zajmuje ok. 10 minut — filtr jest za schowkiem pasażera."
+          ],
+          "diy": {
+            "difficulty": 1,
+            "minutes": 10,
+            "tools": [
+              "Latarka"
+            ],
+            "steps": [
+              "Opróżnij i opuść schowek pasażera.",
+              "Zdejmij pokrywę obudowy filtra.",
+              "Włóż nowy filtr zgodnie ze strzałką przepływu powietrza.",
+              "Załóż pokrywę i schowek."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "5Q0819653"
+          }
+        },
+        {
+          "id": "air-filter",
+          "name": "Filtr powietrza",
+          "kind": "replace",
+          "partSpec": "Wkład filtra silnika",
+          "image": "air-filter",
+          "intervalKm": 30000,
+          "intervalMonths": 24,
+          "lastReplacedKm": 118000,
+          "lastReplacedDate": "2025-02-15",
+          "priceTiers": {
+            "economy": {
+              "min": 50,
+              "max": 70
+            },
+            "standard": {
+              "min": 80,
+              "max": 110
+            },
+            "premium": {
+              "min": 120,
+              "max": 150
+            }
+          },
+          "laborCost": {
+            "min": 30,
+            "max": 50
+          },
+          "tips": [
+            "Jeździsz po szutrze lub w pyle? Skróć interwał o połowę.",
+            "Nie przedmuchuj starego filtra sprężonym powietrzem — uszkodzisz włókninę."
+          ],
+          "diy": {
+            "difficulty": 1,
+            "minutes": 15,
+            "tools": [
+              "Śrubokręt torx"
+            ],
+            "steps": [
+              "Odepnij zatrzaski lub śruby pokrywy obudowy filtra.",
+              "Wyjmij stary wkład i wyczyść obudowę z liści i piasku.",
+              "Włóż nowy filtr i dokładnie zamknij obudowę."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "04E129620"
+          }
+        },
+        {
+          "id": "brake-fluid",
+          "name": "Płyn hamulcowy",
+          "kind": "replace",
+          "partSpec": "DOT 4 · 1 l",
+          "image": "brake-fluid",
+          "intervalMonths": 24,
+          "lastReplacedKm": 112000,
+          "lastReplacedDate": "2025-03-01",
+          "priceTiers": {
+            "economy": {
+              "min": 30,
+              "max": 40
+            },
+            "standard": {
+              "min": 45,
+              "max": 60
+            },
+            "premium": {
+              "min": 70,
+              "max": 90
+            }
+          },
+          "laborCost": {
+            "min": 120,
+            "max": 160
+          },
+          "tips": [
+            "Płyn hamulcowy chłonie wodę z powietrza — dlatego wymienia się go co 2 lata, niezależnie od przebiegu.",
+            "Miękki pedał hamulca po długim zjeździe to sygnał, by sprawdzić płyn."
+          ],
+          "diy": {
+            "difficulty": 3,
+            "minutes": 60,
+            "tools": [
+              "Odpowietrzarka lub druga osoba",
+              "Klucz do odpowietrzników",
+              "Wężyk i butelka"
+            ],
+            "steps": [
+              "Wymiana wymaga odpowietrzenia całego układu, koło po kole.",
+              "Powietrze w układzie oznacza słabe hamowanie — tu nie ma miejsca na błąd.",
+              "Zalecamy warsztat: zrobi to w godzinę i sprawdzi temperaturę wrzenia płynu."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "B 000 750 M3"
+          }
+        },
+        {
+          "id": "spark-plugs",
+          "name": "Świece zapłonowe",
+          "kind": "replace",
+          "partSpec": "Komplet 4 szt., irydowe",
+          "image": "spark-plugs",
+          "intervalKm": 60000,
+          "intervalMonths": 48,
+          "lastReplacedKm": 98000,
+          "lastReplacedDate": "2023-09-01",
+          "priceTiers": {
+            "economy": {
+              "min": 120,
+              "max": 160
+            },
+            "standard": {
+              "min": 180,
+              "max": 240
+            },
+            "premium": {
+              "min": 260,
+              "max": 340
+            }
+          },
+          "laborCost": {
+            "min": 150,
+            "max": 200
+          },
+          "tips": [
+            "Wkręcaj świece na zimnym silniku i z kluczem dynamometrycznym.",
+            "Szarpanie przy przyspieszaniu bywa pierwszym objawem zużytych świec."
+          ],
+          "diy": {
+            "difficulty": 2,
+            "minutes": 40,
+            "tools": [
+              "Klucz do świec",
+              "Klucz dynamometryczny",
+              "Ściągacz cewek"
+            ],
+            "steps": [
+              "Pracuj na zimnym silniku.",
+              "Zdejmij osłonę silnika i wyciągnij cewki zapłonowe.",
+              "Wykręć świece, wkręć nowe ręcznie, dokręć momentem z instrukcji.",
+              "Załóż cewki i osłonę, uruchom silnik i sprawdź, czy pracuje równo."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "04E905612C"
+          }
+        },
+        {
+          "id": "front-brake-pads",
+          "name": "Klocki hamulcowe przód",
+          "kind": "inspect",
+          "partSpec": "Komplet na oś przednią",
+          "image": "brake-pads",
+          "typicalLifeKm": {
+            "min": 30000,
+            "max": 60000
+          },
+          "checkEveryKm": 15000,
+          "lastReplacedKm": 104000,
+          "lastReplacedDate": "2024-05-20",
+          "priceTiers": {
+            "economy": {
+              "min": 90,
+              "max": 130
+            },
+            "standard": {
+              "min": 150,
+              "max": 210
+            },
+            "premium": {
+              "min": 240,
+              "max": 320
+            }
+          },
+          "laborCost": {
+            "min": 120,
+            "max": 180
+          },
+          "tips": [
+            "Klocki wymieniaj zawsze parami na osi — inaczej auto będzie ściągać.",
+            "Pisk przy lekkim hamowaniu to często wskaźnik zużycia — pora zajrzeć przez felgę.",
+            "Grubość okładziny poniżej 3 mm oznacza wymianę."
+          ],
+          "diy": {
+            "difficulty": 2,
+            "minutes": 90,
+            "tools": [
+              "Podnośnik i koziołki",
+              "Klucz do kół",
+              "Klucze torx / imbus",
+              "Prasa do tłoczków"
+            ],
+            "steps": [
+              "Unieś auto i zabezpiecz je na koziołkach — nigdy na samym podnośniku.",
+              "Zdejmij koło i odkręć jarzmo zacisku.",
+              "Wciśnij tłoczek, wymień klocki, sprawdź grubość tarczy.",
+              "Złóż wszystko, kilka razy naciśnij pedał przed ruszeniem.",
+              "Pierwsze 200 km hamuj łagodnie — klocki się docierają."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "5Q0698151D"
+          }
+        }
+      ],
+      "history": [
+        {
+          "id": "h-oct-1",
+          "itemId": "spark-plugs",
+          "itemName": "Świece zapłonowe",
+          "type": "replaced",
+          "date": "2023-09-01",
+          "km": 98000
+        },
+        {
+          "id": "h-oct-2",
+          "itemId": "front-brake-pads",
+          "itemName": "Klocki hamulcowe przód",
+          "type": "replaced",
+          "date": "2024-03-14",
+          "km": 104000
+        },
+        {
+          "id": "h-oct-4",
+          "itemId": "air-filter",
+          "itemName": "Filtr powietrza",
+          "type": "replaced",
+          "date": "2025-02-15",
+          "km": 118000
+        },
+        {
+          "id": "h-oct-5",
+          "itemId": "brake-fluid",
+          "itemName": "Płyn hamulcowy",
+          "type": "replaced",
+          "date": "2025-03-01",
+          "km": 119500
+        },
+        {
+          "id": "h-oct-3",
+          "itemId": "engine-oil",
+          "itemName": "Olej i filtr oleju",
+          "type": "replaced",
+          "date": "2025-05-20",
+          "km": 113000
+        },
+        {
+          "id": "h-oct-6",
+          "itemId": "cabin-filter",
+          "itemName": "Filtr kabinowy",
+          "type": "replaced",
+          "date": "2026-04-10",
+          "km": 133000
+        },
+        {
+          "id": "h-oct-7",
+          "itemId": "engine-oil",
+          "itemName": "Olej i filtr oleju",
+          "type": "replaced",
+          "date": "2026-06-01",
+          "km": 128000
+        }
       ]
     },
     {
-      "id": "cabin-filter",
-      "name": "Filtr kabinowy",
-      "kind": "replace",
-      "partSpec": "Węglowy, z warstwą antyalergiczną",
-      "image": "cabin-filter",
-      "intervalKm": 15000,
-      "intervalMonths": 12,
-      "lastReplacedKm": 133000,
-      "lastReplacedDate": "2026-04-10",
-      "priceTiers": {
-        "economy": { "min": 40, "max": 60 },
-        "standard": { "min": 70, "max": 90 },
-        "premium": { "min": 110, "max": 140 }
+      "vehicle": {
+        "id": "yaris",
+        "paint": "#3B5878",
+        "make": "Toyota",
+        "model": "Yaris",
+        "engine": "1.5 Hybrid",
+        "year": 2021,
+        "plate": "KR 7Y203",
+        "odometerKm": 58400,
+        "avgMonthlyKm": 1000
       },
-      "laborCost": { "min": 40, "max": 60 },
-      "tips": [
-        "Filtr węglowy zatrzymuje też zapachy — różnicę czuć w korku.",
-        "Parujące szyby zimą to często znak zapchanego filtra kabinowego.",
-        "Wymiana zajmuje ok. 10 minut — filtr jest za schowkiem pasażera."
-      ]
-    },
-    {
-      "id": "air-filter",
-      "name": "Filtr powietrza",
-      "kind": "replace",
-      "partSpec": "Wkład filtra silnika",
-      "image": "air-filter",
-      "intervalKm": 30000,
-      "intervalMonths": 24,
-      "lastReplacedKm": 118000,
-      "lastReplacedDate": "2025-02-15",
-      "priceTiers": {
-        "economy": { "min": 50, "max": 70 },
-        "standard": { "min": 80, "max": 110 },
-        "premium": { "min": 120, "max": 150 }
-      },
-      "laborCost": { "min": 30, "max": 50 },
-      "tips": [
-        "Jeździsz po szutrze lub w pyle? Skróć interwał o połowę.",
-        "Nie przedmuchuj starego filtra sprężonym powietrzem — uszkodzisz włókninę."
-      ]
-    },
-    {
-      "id": "brake-fluid",
-      "name": "Płyn hamulcowy",
-      "kind": "replace",
-      "partSpec": "DOT 4 · 1 l",
-      "image": "brake-fluid",
-      "intervalMonths": 24,
-      "lastReplacedKm": 112000,
-      "lastReplacedDate": "2025-03-01",
-      "priceTiers": {
-        "economy": { "min": 30, "max": 40 },
-        "standard": { "min": 45, "max": 60 },
-        "premium": { "min": 70, "max": 90 }
-      },
-      "laborCost": { "min": 120, "max": 160 },
-      "tips": [
-        "Płyn hamulcowy chłonie wodę z powietrza — dlatego wymienia się go co 2 lata, niezależnie od przebiegu.",
-        "Miękki pedał hamulca po długim zjeździe to sygnał, by sprawdzić płyn."
-      ]
-    },
-    {
-      "id": "spark-plugs",
-      "name": "Świece zapłonowe",
-      "kind": "replace",
-      "partSpec": "Komplet 4 szt., irydowe",
-      "image": "spark-plugs",
-      "intervalKm": 60000,
-      "intervalMonths": 48,
-      "lastReplacedKm": 98000,
-      "lastReplacedDate": "2023-09-01",
-      "priceTiers": {
-        "economy": { "min": 120, "max": 160 },
-        "standard": { "min": 180, "max": 240 },
-        "premium": { "min": 260, "max": 340 }
-      },
-      "laborCost": { "min": 150, "max": 200 },
-      "tips": [
-        "Wkręcaj świece na zimnym silniku i z kluczem dynamometrycznym.",
-        "Szarpanie przy przyspieszaniu bywa pierwszym objawem zużytych świec."
-      ]
-    },
-    {
-      "id": "front-brake-pads",
-      "name": "Klocki hamulcowe przód",
-      "kind": "inspect",
-      "partSpec": "Komplet na oś przednią",
-      "image": "brake-pads",
-      "typicalLifeKm": { "min": 30000, "max": 60000 },
-      "checkEveryKm": 15000,
-      "lastReplacedKm": 104000,
-      "lastReplacedDate": "2024-05-20",
-      "priceTiers": {
-        "economy": { "min": 90, "max": 130 },
-        "standard": { "min": 150, "max": 210 },
-        "premium": { "min": 240, "max": 320 }
-      },
-      "laborCost": { "min": 120, "max": 180 },
-      "tips": [
-        "Klocki wymieniaj zawsze parami na osi — inaczej auto będzie ściągać.",
-        "Pisk przy lekkim hamowaniu to często wskaźnik zużycia — pora zajrzeć przez felgę.",
-        "Grubość okładziny poniżej 3 mm oznacza wymianę."
+      "items": [
+        {
+          "id": "engine-oil",
+          "name": "Olej i filtr oleju",
+          "kind": "replace",
+          "partSpec": "0W-16 · 3,6 l + filtr",
+          "image": "oil",
+          "intervalKm": 15000,
+          "intervalMonths": 12,
+          "lastReplacedKm": 45000,
+          "lastReplacedDate": "2026-03-12",
+          "priceTiers": {
+            "economy": {
+              "min": 130,
+              "max": 160
+            },
+            "standard": {
+              "min": 170,
+              "max": 210
+            },
+            "premium": {
+              "min": 220,
+              "max": 250
+            }
+          },
+          "laborCost": {
+            "min": 90,
+            "max": 110
+          },
+          "tips": [
+            "Sprawdzaj poziom oleju co drugie tankowanie — silniki TSI potrafią go dolewać.",
+            "Wymieniaj olej na ciepłym silniku: spłynie szybciej i zabierze więcej zanieczyszczeń.",
+            "Przy wymianie zawsze nowa podkładka korka spustowego — kosztuje grosze, oszczędza wycieki.",
+            "Sprawdź normę VW 504.00 na etykiecie, a nie tylko lepkość 5W-30."
+          ],
+          "diy": {
+            "difficulty": 2,
+            "minutes": 45,
+            "tools": [
+              "Klucz do filtra oleju",
+              "Klucz do korka spustowego",
+              "Miska na zużyty olej",
+              "Lejek"
+            ],
+            "steps": [
+              "Rozgrzej silnik przez kilka minut i ustaw auto na równym podłożu.",
+              "Odkręć korek spustowy, zlej olej, załóż korek z nową podkładką.",
+              "Wymień filtr oleju — uszczelkę nowego filtra posmaruj olejem.",
+              "Wlej olej, odczekaj chwilę i sprawdź poziom na bagnecie.",
+              "Zużyty olej oddaj do PSZOK lub na stację — nie wylewaj go."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "04152-YZZA6"
+          }
+        },
+        {
+          "id": "cabin-filter",
+          "name": "Filtr kabinowy",
+          "kind": "replace",
+          "partSpec": "Węglowy, z warstwą antyalergiczną",
+          "image": "cabin-filter",
+          "intervalKm": 15000,
+          "intervalMonths": 12,
+          "lastReplacedKm": 45000,
+          "lastReplacedDate": "2026-03-12",
+          "priceTiers": {
+            "economy": {
+              "min": 35,
+              "max": 50
+            },
+            "standard": {
+              "min": 60,
+              "max": 80
+            },
+            "premium": {
+              "min": 95,
+              "max": 120
+            }
+          },
+          "laborCost": {
+            "min": 40,
+            "max": 50
+          },
+          "tips": [
+            "Filtr węglowy zatrzymuje też zapachy — różnicę czuć w korku.",
+            "Parujące szyby zimą to często znak zapchanego filtra kabinowego.",
+            "Wymiana zajmuje ok. 10 minut — filtr jest za schowkiem pasażera."
+          ],
+          "diy": {
+            "difficulty": 1,
+            "minutes": 10,
+            "tools": [
+              "Latarka"
+            ],
+            "steps": [
+              "Opróżnij i opuść schowek pasażera.",
+              "Zdejmij pokrywę obudowy filtra.",
+              "Włóż nowy filtr zgodnie ze strzałką przepływu powietrza.",
+              "Załóż pokrywę i schowek."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "87139-0D160"
+          }
+        },
+        {
+          "id": "air-filter",
+          "name": "Filtr powietrza",
+          "kind": "replace",
+          "partSpec": "Wkład filtra silnika",
+          "image": "air-filter",
+          "intervalKm": 40000,
+          "intervalMonths": 24,
+          "lastReplacedKm": 30000,
+          "lastReplacedDate": "2024-11-05",
+          "priceTiers": {
+            "economy": {
+              "min": 45,
+              "max": 60
+            },
+            "standard": {
+              "min": 65,
+              "max": 85
+            },
+            "premium": {
+              "min": 100,
+              "max": 130
+            }
+          },
+          "laborCost": {
+            "min": 30,
+            "max": 40
+          },
+          "tips": [
+            "Jeździsz po szutrze lub w pyle? Skróć interwał o połowę.",
+            "Nie przedmuchuj starego filtra sprężonym powietrzem — uszkodzisz włókninę."
+          ],
+          "diy": {
+            "difficulty": 1,
+            "minutes": 15,
+            "tools": [
+              "Śrubokręt torx"
+            ],
+            "steps": [
+              "Odepnij zatrzaski lub śruby pokrywy obudowy filtra.",
+              "Wyjmij stary wkład i wyczyść obudowę z liści i piasku.",
+              "Włóż nowy filtr i dokładnie zamknij obudowę."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "17801-21060"
+          }
+        },
+        {
+          "id": "brake-fluid",
+          "name": "Płyn hamulcowy",
+          "kind": "replace",
+          "partSpec": "DOT 4 · 1 l",
+          "image": "brake-fluid",
+          "intervalMonths": 24,
+          "lastReplacedKm": 34000,
+          "lastReplacedDate": "2025-02-20",
+          "priceTiers": {
+            "economy": {
+              "min": 30,
+              "max": 40
+            },
+            "standard": {
+              "min": 45,
+              "max": 60
+            },
+            "premium": {
+              "min": 70,
+              "max": 90
+            }
+          },
+          "laborCost": {
+            "min": 120,
+            "max": 160
+          },
+          "tips": [
+            "Płyn hamulcowy chłonie wodę z powietrza — dlatego wymienia się go co 2 lata, niezależnie od przebiegu.",
+            "Miękki pedał hamulca po długim zjeździe to sygnał, by sprawdzić płyn."
+          ],
+          "diy": {
+            "difficulty": 3,
+            "minutes": 60,
+            "tools": [
+              "Odpowietrzarka lub druga osoba",
+              "Klucz do odpowietrzników",
+              "Wężyk i butelka"
+            ],
+            "steps": [
+              "Wymiana wymaga odpowietrzenia całego układu, koło po kole.",
+              "Powietrze w układzie oznacza słabe hamowanie — tu nie ma miejsca na błąd.",
+              "Zalecamy warsztat: zrobi to w godzinę i sprawdzi temperaturę wrzenia płynu."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "08823-80011"
+          }
+        },
+        {
+          "id": "spark-plugs",
+          "name": "Świece zapłonowe",
+          "kind": "replace",
+          "partSpec": "Irydowe, 4 szt.",
+          "image": "spark-plugs",
+          "intervalKm": 120000,
+          "lastReplacedKm": 0,
+          "lastReplacedDate": "2021-05-10",
+          "priceTiers": {
+            "economy": {
+              "min": 160,
+              "max": 200
+            },
+            "standard": {
+              "min": 220,
+              "max": 280
+            },
+            "premium": {
+              "min": 300,
+              "max": 360
+            }
+          },
+          "laborCost": {
+            "min": 250,
+            "max": 320
+          },
+          "tips": [
+            "Wkręcaj świece na zimnym silniku i z kluczem dynamometrycznym.",
+            "Szarpanie przy przyspieszaniu bywa pierwszym objawem zużytych świec."
+          ],
+          "diy": {
+            "difficulty": 3,
+            "minutes": 120,
+            "tools": [
+              "Klucz do świec",
+              "Klucz dynamometryczny",
+              "Ściągacz cewek"
+            ],
+            "steps": [
+              "W hybrydzie świece są głęboko, pod podszybiem — trzeba zdjąć wycieraczki i osłony.",
+              "Łatwo uszkodzić gniazda cewek i plastikowe zatrzaski.",
+              "Przy interwale 120 000 km taniej i pewniej zrobi to warsztat."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "90919-01275"
+          }
+        },
+        {
+          "id": "front-brake-pads",
+          "name": "Klocki hamulcowe przód",
+          "kind": "inspect",
+          "partSpec": "Komplet na oś przednią",
+          "image": "brake-pads",
+          "typicalLifeKm": {
+            "min": 60000,
+            "max": 100000
+          },
+          "checkEveryKm": 20000,
+          "lastReplacedKm": 0,
+          "lastReplacedDate": "2021-05-10",
+          "priceTiers": {
+            "economy": {
+              "min": 110,
+              "max": 140
+            },
+            "standard": {
+              "min": 160,
+              "max": 200
+            },
+            "premium": {
+              "min": 240,
+              "max": 290
+            }
+          },
+          "laborCost": {
+            "min": 120,
+            "max": 150
+          },
+          "tips": [
+            "Hybryda hamuje głównie silnikiem elektrycznym — klocki zużywają się wolniej, ale tarcze potrafią korodować.",
+            "Raz na jakiś czas zahamuj mocniej z wyższej prędkości, żeby oczyścić tarcze z nalotu."
+          ],
+          "diy": {
+            "difficulty": 2,
+            "minutes": 90,
+            "tools": [
+              "Podnośnik i koziołki",
+              "Klucz do kół",
+              "Klucze torx / imbus",
+              "Prasa do tłoczków"
+            ],
+            "steps": [
+              "Unieś auto i zabezpiecz je na koziołkach — nigdy na samym podnośniku.",
+              "Zdejmij koło i odkręć jarzmo zacisku.",
+              "Wciśnij tłoczek, wymień klocki, sprawdź grubość tarczy.",
+              "Złóż wszystko, kilka razy naciśnij pedał przed ruszeniem.",
+              "Pierwsze 200 km hamuj łagodnie — klocki się docierają."
+            ]
+          },
+          "fitment": {
+            "oeNumber": "04465-0D200"
+          },
+          "lastCheckedKm": 30000,
+          "lastCheckedDate": "2025-03-05"
+        }
+      ],
+      "history": [
+        {
+          "id": "h-yar-3",
+          "itemId": "air-filter",
+          "itemName": "Filtr powietrza",
+          "type": "replaced",
+          "date": "2024-11-05",
+          "km": 30000
+        },
+        {
+          "id": "h-yar-1",
+          "itemId": "brake-fluid",
+          "itemName": "Płyn hamulcowy",
+          "type": "replaced",
+          "date": "2025-02-20",
+          "km": 34000
+        },
+        {
+          "id": "h-yar-2",
+          "itemId": "engine-oil",
+          "itemName": "Olej i filtr oleju",
+          "type": "replaced",
+          "date": "2025-03-05",
+          "km": 30000
+        },
+        {
+          "id": "h-yar-4",
+          "itemId": "front-brake-pads",
+          "itemName": "Klocki hamulcowe przód",
+          "type": "checkedOk",
+          "date": "2025-03-05",
+          "km": 30000
+        },
+        {
+          "id": "h-yar-5",
+          "itemId": "engine-oil",
+          "itemName": "Olej i filtr oleju",
+          "type": "replaced",
+          "date": "2026-03-12",
+          "km": 45000
+        },
+        {
+          "id": "h-yar-6",
+          "itemId": "cabin-filter",
+          "itemName": "Filtr kabinowy",
+          "type": "replaced",
+          "date": "2026-03-12",
+          "km": 45000
+        }
       ]
     }
   ]

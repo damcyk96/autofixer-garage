@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 
-import { loadGarage } from '@/data/load-garage';
+import { loadFleet } from '@/data/load-garage';
+import { type CustomItemInput, parseCustomItem } from '@/domain/custom-item';
 import { toIsoDate } from '@/domain/dates';
+import { activeCar, fleetReducer } from '@/domain/fleet-reducer';
 import { getForecast } from '@/domain/forecast';
-import { garageReducer } from '@/domain/garage-reducer';
+import { canUndo as canUndoEvent } from '@/domain/garage-reducer';
 import { getAttentionCount, getNextStep, getSchedules } from '@/domain/schedule';
 import { getTimeline } from '@/domain/timeline';
 import type { ForecastHorizon } from '@/domain/types';
 
-import { clearGarage, readGarage, writeGarage } from './garage-storage';
+import { clearFleet, readFleet, writeFleet } from './garage-storage';
 
 function startOfToday(): Date {
   const now = new Date();
@@ -16,13 +18,19 @@ function startOfToday(): Date {
 }
 
 function initialState() {
-  return readGarage() ?? loadGarage();
+  return readFleet() ?? loadFleet();
 }
 
-/** Wires the pure domain to React. All derived values are memoised selectors. */
+function newId(prefix: string): string {
+  return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+/** Wires the pure domain to React. All derived values are memoised selectors over the active car. */
 export function useGarage(horizon: ForecastHorizon) {
-  const [state, dispatch] = useReducer(garageReducer, undefined, initialState);
-  const today = useMemo(startOfToday, []);
+  const [fleet, dispatch] = useReducer(fleetReducer, undefined, initialState);
+  const today = useMemo(() => startOfToday(), []);
+  const todayIso = toIsoDate(today);
+  const state = activeCar(fleet);
 
   // Persist every change after the first render.
   const isFirstRender = useRef(true);
@@ -31,8 +39,8 @@ export function useGarage(horizon: ForecastHorizon) {
       isFirstRender.current = false;
       return;
     }
-    writeGarage(state);
-  }, [state]);
+    writeFleet(fleet);
+  }, [fleet]);
 
   const schedules = useMemo(() => getSchedules(state, today), [state, today]);
   const nextStep = useMemo(() => getNextStep(schedules), [schedules]);
@@ -42,23 +50,45 @@ export function useGarage(horizon: ForecastHorizon) {
     () => getTimeline(schedules, state.vehicle, today, horizon),
     [schedules, state.vehicle, today, horizon],
   );
+  const history = useMemo(() => [...state.history].reverse(), [state.history]);
 
+  /** Each returns the new history event id, so the UI can offer an undo. */
   const markReplaced = useCallback(
-    (itemId: string) => dispatch({ type: 'markReplaced', itemId, today: toIsoDate(today) }),
-    [today],
+    (itemId: string) => {
+      const eventId = newId('ev');
+      dispatch({ type: 'markReplaced', itemId, today: todayIso, eventId });
+      return eventId;
+    },
+    [todayIso],
   );
   const markInspected = useCallback(
-    (itemId: string, result: 'ok' | 'needsReplacement') =>
-      dispatch({ type: 'markInspected', itemId, result, today: toIsoDate(today) }),
-    [today],
+    (itemId: string, result: 'ok' | 'needsReplacement') => {
+      const eventId = newId('ev');
+      dispatch({ type: 'markInspected', itemId, result, today: todayIso, eventId });
+      return eventId;
+    },
+    [todayIso],
   );
+  const undo = useCallback((eventId: string) => dispatch({ type: 'undoEvent', eventId }), []);
+  const canUndo = useCallback((eventId: string) => canUndoEvent(state, eventId), [state]);
   const updateOdometer = useCallback((km: number) => dispatch({ type: 'updateOdometer', km }), []);
+  const addCustomItem = useCallback(
+    (input: CustomItemInput) => {
+      const result = parseCustomItem(input, state.vehicle, todayIso, newId('custom'));
+      if (result.ok) dispatch({ type: 'addItem', item: result.item });
+      return result;
+    },
+    [state.vehicle, todayIso],
+  );
+  const removeItem = useCallback((itemId: string) => dispatch({ type: 'removeItem', itemId }), []);
+  const selectCar = useCallback((carId: string) => dispatch({ type: 'selectCar', carId }), []);
   const resetDemo = useCallback(() => {
-    clearGarage();
-    dispatch({ type: 'reset', state: loadGarage() });
+    clearFleet();
+    dispatch({ type: 'reset', state: loadFleet() });
   }, []);
 
   return {
+    cars: fleet.cars.map((c) => c.vehicle),
     vehicle: state.vehicle,
     today,
     schedules,
@@ -66,9 +96,15 @@ export function useGarage(horizon: ForecastHorizon) {
     attentionCount,
     forecast,
     timeline,
+    history,
     markReplaced,
     markInspected,
+    undo,
+    canUndo,
     updateOdometer,
+    addCustomItem,
+    removeItem,
+    selectCar,
     resetDemo,
   };
 }

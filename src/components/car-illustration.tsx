@@ -36,14 +36,28 @@ export function carHeight(width: number): number {
   return (width * CAR_VIEWBOX.height) / CAR_VIEWBOX.width;
 }
 
-export function CarIllustration({ width }: { width: number }) {
+const DEFAULT_PAINT = '#B9BFC8';
+
+function channel(hex: string, i: number): number {
+  return parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
+}
+
+/** Linear mix of two #RRGGBB colours. */
+function mix(a: string, b: string, t: number): string {
+  const out = [0, 1, 2].map((i) => Math.round(channel(a, i) + (channel(b, i) - channel(a, i)) * t));
+  return `#${out.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
+}
+
+export function CarIllustration({ width, paint = DEFAULT_PAINT }: { width: number; paint?: string }) {
+  const top = mix(paint, '#FFFFFF', 0.6);
+  const bottom = mix(paint, '#000000', 0.45);
   return (
     <Svg width={width} height={carHeight(width)} viewBox="0 0 400 150">
       <Defs>
         <LinearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0" stopColor="#E4E7EC" />
-          <Stop offset="0.45" stopColor="#B9BFC8" />
-          <Stop offset="1" stopColor="#6F7783" />
+          <Stop offset="0" stopColor={top} />
+          <Stop offset="0.45" stopColor={paint} />
+          <Stop offset="1" stopColor={bottom} />
         </LinearGradient>
         <LinearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
           <Stop offset="0" stopColor="#3A4452" />

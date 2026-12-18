@@ -33,7 +33,7 @@ describe('getForecast', () => {
       type: 'markInspected',
       itemId: 'front-brake-pads',
       result: 'needsReplacement',
-      today: TODAY_ISO,
+      today: TODAY_ISO, eventId: 'e',
     });
     const f = getForecast(state, TODAY, 3);
     expect(f.replacements).toBe(4);

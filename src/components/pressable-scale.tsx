@@ -22,11 +22,11 @@ export function PressableScale({ style, containerStyle, children, pressedScale =
       {...rest}
       style={containerStyle}
       onPressIn={(e) => {
-        scale.value = withSpring(pressedScale, springs.press);
+        scale.set(withSpring(pressedScale, springs.press));
         onPressIn?.(e);
       }}
       onPressOut={(e) => {
-        scale.value = withSpring(1, springs.press);
+        scale.set(withSpring(1, springs.press));
         onPressOut?.(e);
       }}
     >

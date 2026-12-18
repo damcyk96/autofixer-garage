@@ -7,9 +7,9 @@ import { colors, fonts, space, type } from '@/theme/tokens';
 
 import { PressableScale } from './pressable-scale';
 
-type Props = { schedules: ItemSchedule[]; today: Date; onPress: (itemId: string) => void };
+type Props = { schedules: ItemSchedule[]; today: Date; onPress: (itemId: string) => void; onAdd: () => void };
 
-function CheckTag() {
+function Tag({ label }: { label: string }) {
   return (
     <Text
       style={{
@@ -24,14 +24,13 @@ function CheckTag() {
         overflow: 'hidden',
       }}
     >
-      kontrola
+      {label}
     </Text>
   );
 }
 
 /** Quiet list of what comes after the next step. Rows, not cards. */
-export function PlanList({ schedules, today, onPress }: Props) {
-  if (schedules.length === 0) return null;
+export function PlanList({ schedules, today, onPress, onAdd }: Props) {
   return (
     <View style={{ gap: space.sm }}>
       <Text style={type.caption}>Plan</Text>
@@ -52,13 +51,27 @@ export function PlanList({ schedules, today, onPress }: Props) {
                   <Text style={type.body} numberOfLines={1}>
                     {s.item.name}
                   </Text>
-                  {s.item.kind === 'inspect' && <CheckTag />}
+                  {s.item.kind === 'inspect' && <Tag label="kontrola" />}
+                  {s.item.custom && <Tag label="własna" />}
                 </View>
                 <Text style={{ ...type.small, color: attention ? colors.text : colors.textMuted }}>{due.primary}</Text>
               </PressableScale>
             </Animated.View>
           );
         })}
+        <Animated.View layout={LinearTransition.springify().damping(20)}>
+          {schedules.length > 0 && <View style={{ height: 1, backgroundColor: colors.hairline }} />}
+          <PressableScale
+            onPress={onAdd}
+            accessibilityRole="button"
+            accessibilityLabel="Dodaj własną czynność"
+            pressedScale={0.985}
+            style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 14, gap: space.sm }}
+          >
+            <Text style={{ fontFamily: fonts.medium, fontSize: 17, lineHeight: 20, color: colors.accent }}>+</Text>
+            <Text style={{ ...type.body, color: colors.textSecondary }}>Dodaj własną czynność</Text>
+          </PressableScale>
+        </Animated.View>
       </View>
     </View>
   );
