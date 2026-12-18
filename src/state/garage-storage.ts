@@ -3,7 +3,7 @@ import Storage from 'expo-sqlite/kv-store';
 import type { FleetState, GarageState } from '@/domain/types';
 
 /** Bump when the stored shape or the seed changes, so old data is discarded instead of misread. */
-const KEY = 'garage-fleet:v2';
+const KEY = 'garage-fleet:v3';
 
 function isGarageState(value: unknown): value is GarageState {
   if (!value || typeof value !== 'object') return false;

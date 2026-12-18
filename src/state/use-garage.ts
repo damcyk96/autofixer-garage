@@ -8,7 +8,7 @@ import { getForecast, getForecastItems } from '@/domain/forecast';
 import { canUndo as canUndoEvent } from '@/domain/garage-reducer';
 import { getAttentionCount, getNextStep, getSchedules } from '@/domain/schedule';
 import { getTimeline } from '@/domain/timeline';
-import type { ForecastHorizon } from '@/domain/types';
+import type { CarBody, ForecastHorizon } from '@/domain/types';
 
 import { clearFleet, readFleet, writeFleet } from './garage-storage';
 
@@ -81,6 +81,10 @@ export function useGarage(horizon: ForecastHorizon) {
     },
     [state.vehicle, todayIso],
   );
+  const updateAppearance = useCallback(
+    (change: { paint?: string; body?: CarBody }) => dispatch({ type: 'updateAppearance', ...change }),
+    [],
+  );
   const removeItem = useCallback((itemId: string) => dispatch({ type: 'removeItem', itemId }), []);
   const selectCar = useCallback((carId: string) => dispatch({ type: 'selectCar', carId }), []);
   const resetDemo = useCallback(() => {
@@ -105,6 +109,7 @@ export function useGarage(horizon: ForecastHorizon) {
     canUndo,
     updateOdometer,
     addCustomItem,
+    updateAppearance,
     removeItem,
     selectCar,
     resetDemo,

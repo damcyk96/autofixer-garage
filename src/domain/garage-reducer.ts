@@ -80,6 +80,13 @@ export function garageReducer(state: GarageState, action: GarageAction): GarageS
       if (!Number.isFinite(km) || km < state.vehicle.odometerKm) return state;
       return { ...state, vehicle: { ...state.vehicle, odometerKm: Math.round(km) } };
     }
+    case 'updateAppearance': {
+      const { paint, body } = action;
+      if (paint !== undefined && !/^#[0-9A-Fa-f]{6}$/.test(paint)) return state;
+      const next = { ...state.vehicle, ...(paint !== undefined && { paint }), ...(body !== undefined && { body }) };
+      if (next.paint === state.vehicle.paint && next.body === state.vehicle.body) return state;
+      return { ...state, vehicle: next };
+    }
     case 'addItem':
       if (state.items.some((i) => i.id === action.item.id)) return state;
       return { ...state, items: [...state.items, action.item] };

@@ -11,7 +11,8 @@
         "plate": "WX 4821K",
         "odometerKm": 141800,
         "avgMonthlyKm": 1400,
-        "paint": "#C3C8D0"
+        "paint": "#C3C8D0",
+        "body": "liftback"
       },
       "items": [
         {
@@ -394,7 +395,8 @@
         "year": 2021,
         "plate": "KR 7Y203",
         "odometerKm": 58400,
-        "avgMonthlyKm": 1000
+        "avgMonthlyKm": 1000,
+        "body": "hatchback"
       },
       "items": [
         {

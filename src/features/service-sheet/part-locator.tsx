@@ -10,6 +10,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { CAR_VIEWBOX, CarIllustration, carHeight } from '@/components/car-illustration';
+import type { CarBody } from '@/domain/types';
 import { colors } from '@/theme/tokens';
 
 /** Where each part sits on the side-profile illustration (viewBox units). */
@@ -26,7 +27,9 @@ const DOT = 10;
 const HALO = 34;
 
 /** The drawer's image: your car, with the part's location pulsing in the accent colour. */
-export function PartLocator({ image, width, paint }: { image: string; width: number; paint?: string }) {
+type Props = { image: string; width: number; paint?: string; body?: CarBody };
+
+export function PartLocator({ image, width, paint, body }: Props) {
   const height = carHeight(width);
   const location = PART_LOCATIONS[image];
   const pulse = useSharedValue(0);
@@ -49,7 +52,7 @@ export function PartLocator({ image, width, paint }: { image: string; width: num
 
   return (
     <View style={{ width, height }} accessibilityLabel="Położenie części w samochodzie" accessible>
-      <CarIllustration width={width} paint={paint} />
+      <CarIllustration width={width} paint={paint} body={body} />
       {location && (
         <>
           <Animated.View

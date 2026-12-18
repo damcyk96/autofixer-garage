@@ -208,7 +208,7 @@ export function ServiceSheet({ schedule, vehicle, history, today, onReplaced, on
 
             {!isCustom && (
               <Animated.View entering={next()} style={{ alignItems: 'center' }}>
-                <PartLocator image={item.image} paint={vehicle.paint} width={(width - space.screen * 2) * 0.82} />
+                <PartLocator image={item.image} paint={vehicle.paint} body={vehicle.body} width={(width - space.screen * 2) * 0.82} />
               </Animated.View>
             )}
 

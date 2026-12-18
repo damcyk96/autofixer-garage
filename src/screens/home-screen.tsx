@@ -13,6 +13,7 @@ import type { QuickAction } from '@/components/quick-actions';
 import { QuickActionsMenu } from '@/components/quick-actions-menu';
 import { SPEED_DIAL_CLEARANCE, SpeedDial } from '@/components/speed-dial';
 import { type UndoNotice, UndoToast } from '@/components/undo-toast';
+import { AppearanceSheet } from '@/features/appearance-sheet/appearance-sheet';
 import { CustomItemSheet } from '@/features/custom-item-sheet/custom-item-sheet';
 import { ItemPickerSheet } from '@/features/item-picker-sheet/item-picker-sheet';
 import { OdometerSheet } from '@/features/odometer-sheet/odometer-sheet';
@@ -44,6 +45,7 @@ export function HomeScreen() {
   const odometerSheet = useRef<BottomSheetModal>(null);
   const customItemSheet = useRef<BottomSheetModal>(null);
   const itemPicker = useRef<BottomSheetModal>(null);
+  const appearanceSheet = useRef<BottomSheetModal>(null);
   const topInset = useTopInset();
 
   const rest = schedules.filter((s) => s.item.id !== nextStep?.item.id);
@@ -120,7 +122,12 @@ export function HomeScreen() {
 
         <View style={{ gap: space.md }}>
           {/* Re-keyed per car: switching cars rolls the new one in. */}
-          <CarHero key={vehicle.id} paint={vehicle.paint} />
+          <CarHero
+            key={vehicle.id}
+            paint={vehicle.paint}
+            body={vehicle.body}
+            onPress={() => appearanceSheet.current?.present()}
+          />
           <Animated.View entering={enter(-1)}>
             <KmTimeline key={vehicle.id} timeline={timeline} horizonMonths={horizon} />
           </Animated.View>
@@ -162,6 +169,7 @@ export function HomeScreen() {
       />
       <OdometerSheet ref={odometerSheet} currentKm={vehicle.odometerKm} onSave={garage.updateOdometer} />
       <CustomItemSheet ref={customItemSheet} onSave={garage.addCustomItem} />
+      <AppearanceSheet ref={appearanceSheet} vehicle={vehicle} onChange={garage.updateAppearance} />
       <ItemPickerSheet
         ref={itemPicker}
         schedules={schedules}

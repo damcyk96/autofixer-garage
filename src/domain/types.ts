@@ -9,10 +9,14 @@ export type PriceTiers = {
 
 export type TierKey = keyof PriceTiers;
 
+/** Body style of the illustration; drawn, not a photo of the exact model. */
+export type CarBody = 'liftback' | 'estate' | 'hatchback' | 'suv';
+
 export type Vehicle = {
   id: string;
-  /** Body colour for the illustration. */
+  /** Body colour for the illustration, #RRGGBB. */
   paint?: string;
+  body?: CarBody;
   make: string;
   model: string;
   engine: string;
@@ -124,6 +128,7 @@ export type GarageAction =
   | { type: 'markInspected'; itemId: string; result: 'ok' | 'needsReplacement'; today: string; eventId: string }
   | { type: 'undoEvent'; eventId: string }
   | { type: 'updateOdometer'; km: number }
+  | { type: 'updateAppearance'; paint?: string; body?: CarBody }
   | { type: 'addItem'; item: ServiceItem }
   | { type: 'removeItem'; itemId: string };
 

@@ -133,3 +133,28 @@ describe('custom items', () => {
     expect(garageReducer(added, { type: 'addItem', item: washer })).toBe(added);
   });
 });
+
+describe('appearance', () => {
+  it('changes paint and body', () => {
+    const state = garageReducer(seedState(), { type: 'updateAppearance', paint: '#9E2F2A', body: 'estate' });
+    expect(state.vehicle.paint).toBe('#9E2F2A');
+    expect(state.vehicle.body).toBe('estate');
+  });
+
+  it('changes only what is given', () => {
+    const before = seedState();
+    const state = garageReducer(before, { type: 'updateAppearance', body: 'suv' });
+    expect(state.vehicle.paint).toBe(before.vehicle.paint);
+    expect(state.vehicle.body).toBe('suv');
+  });
+
+  it('rejects a malformed colour', () => {
+    const before = seedState();
+    expect(garageReducer(before, { type: 'updateAppearance', paint: 'red' })).toBe(before);
+  });
+
+  it('returns the same state when nothing changes', () => {
+    const before = seedState();
+    expect(garageReducer(before, { type: 'updateAppearance', paint: before.vehicle.paint })).toBe(before);
+  });
+});
