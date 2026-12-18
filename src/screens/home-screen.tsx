@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import Animated, { FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 
 import { CarHero } from '@/components/car-hero';
 import { ForecastLine } from '@/components/forecast-line';
@@ -58,7 +58,10 @@ export function HomeScreen() {
       </Animated.View>
 
       <Animated.View entering={enter(1)}>
-        <NextStep schedule={nextStep} today={today} onPress={setOpenItemId} />
+        {/* Re-keyed per item: when the next step changes, the new one eases in. */}
+        <Animated.View key={nextStep?.item.id ?? 'none'} entering={FadeIn.duration(420).delay(120)}>
+          <NextStep schedule={nextStep} today={today} onPress={setOpenItemId} />
+        </Animated.View>
       </Animated.View>
 
       <Animated.View entering={enter(2)} style={{ gap: space.md }}>
