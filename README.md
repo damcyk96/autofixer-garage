@@ -152,7 +152,7 @@ Built in pair-programming sessions with Claude Code, with every product decision
 - **Building:** domain logic was written test-first. The UI was checked in the iOS simulator and the Android emulator after each step, through simulator tooling.
 - **Review:** [`ponytail-audit`](https://www.ui-skills.com/skills/dietrichgebert/ponytail-audit) ran as a read-only code review.
 
-The full process, from discovery to the iterations, is in **[docs/AI_WORKFLOW.md](docs/AI_WORKFLOW.md)**. The shot list for the demo recording is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). The exported session is attached separately.
+The full process, from discovery to the iterations, is in **[docs/AI_WORKFLOW.md](docs/AI_WORKFLOW.md)**. The shot list for the demo recording is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). The full AI session (prompts, replies and tool calls) is in **[docs/AI_SESSION_EXPORT.md](docs/AI_SESSION_EXPORT.md)**.
 
 ## Human review
 
