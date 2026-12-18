@@ -24,11 +24,13 @@
     "plugins": [
       "expo-image",
       "expo-font",
-      "expo-sqlite"
+      "expo-sqlite",
+      "expo-router"
     ],
     "backgroundColor": "#11151C",
     "splash": {
       "backgroundColor": "#11151C"
-    }
+    },
+    "scheme": "autofixer-garage"
   }
 }

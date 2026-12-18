@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { getForecast } from '@/domain/forecast';
+import { getForecast, getForecastItems } from '@/domain/forecast';
 import { garageReducer } from '@/domain/garage-reducer';
 
 import { item, seedState, TODAY, TODAY_ISO } from '@/test/fixtures';
@@ -38,5 +38,28 @@ describe('getForecast', () => {
     const f = getForecast(state, TODAY, 3);
     expect(f.replacements).toBe(4);
     expect(f.parts).toEqual({ min: 455, max: 600 });
+  });
+});
+
+describe('getForecastItems', () => {
+  it('lists each replacement in the horizon, soonest first', () => {
+    const items = getForecastItems(seedState(), TODAY, 3);
+    expect(items.map((i) => i.itemId)).toEqual(['engine-oil', 'air-filter', 'brake-fluid']);
+    expect(items[0]).toMatchObject({ name: 'Olej i filtr oleju', count: 1, parts: { min: 180, max: 220 }, service: { min: 280, max: 340 } });
+  });
+
+  it('adds up to the forecast totals', () => {
+    const state = seedState();
+    const items = getForecastItems(state, TODAY, 12);
+    const total = getForecast(state, TODAY, 12);
+    expect(items.reduce((n, i) => n + i.count, 0)).toBe(total.replacements);
+    expect(items.reduce((n, i) => n + i.parts.min, 0)).toBe(total.parts.min);
+    expect(items.reduce((n, i) => n + i.service.max, 0)).toBe(total.service.max);
+  });
+
+  it('counts repeats of the same item once with a count', () => {
+    const oil = getForecastItems(seedState(), TODAY, 12).find((i) => i.itemId === 'engine-oil');
+    expect(oil?.count).toBe(2);
+    expect(oil?.parts).toEqual({ min: 360, max: 440 });
   });
 });

@@ -7,7 +7,7 @@ import { colors, fonts, space, type } from '@/theme/tokens';
 
 import { PressableScale } from './pressable-scale';
 
-type Props = { schedules: ItemSchedule[]; today: Date; onPress: (itemId: string) => void; onAdd: () => void };
+type Props = { schedules: ItemSchedule[]; today: Date; onPress: (itemId: string) => void; onAdd?: () => void };
 
 function Tag({ label }: { label: string }) {
   return (
@@ -59,6 +59,7 @@ export function PlanList({ schedules, today, onPress, onAdd }: Props) {
             </Animated.View>
           );
         })}
+        {onAdd && (
         <Animated.View layout={LinearTransition.springify().damping(20)}>
           {schedules.length > 0 && <View style={{ height: 1, backgroundColor: colors.hairline }} />}
           <PressableScale
@@ -72,6 +73,7 @@ export function PlanList({ schedules, today, onPress, onAdd }: Props) {
             <Text style={{ ...type.body, color: colors.textSecondary }}>Dodaj własną czynność</Text>
           </PressableScale>
         </Animated.View>
+        )}
       </View>
     </View>
   );

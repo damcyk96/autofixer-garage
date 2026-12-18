@@ -10,10 +10,16 @@ const VISIBLE_MS = 7000;
 
 export type UndoNotice = { eventId: string; message: string };
 
-type Props = { notice: UndoNotice | null; onUndo: (eventId: string) => void; onHide: () => void };
+type Props = {
+  notice: UndoNotice | null;
+  onUndo: (eventId: string) => void;
+  onHide: () => void;
+  /** Extra space to keep clear at the bottom, e.g. a tab bar or a FAB. */
+  bottomOffset?: number;
+};
 
 /** Short-lived confirmation with an undo, so a mis-tap never costs the driver their schedule. */
-export function UndoToast({ notice, onUndo, onHide }: Props) {
+export function UndoToast({ notice, onUndo, onHide, bottomOffset = 0 }: Props) {
   const insets = useSafeAreaInsets();
 
   useEffect(() => {
@@ -34,7 +40,7 @@ export function UndoToast({ notice, onUndo, onHide }: Props) {
         position: 'absolute',
         left: space.screen,
         right: space.screen,
-        bottom: insets.bottom + space.md,
+        bottom: insets.bottom + bottomOffset + space.md,
         flexDirection: 'row',
         alignItems: 'center',
         gap: space.md,

@@ -15,6 +15,7 @@ export function formatKm(n: number): string {
 }
 
 export function formatPriceRange(r: PriceRange): string {
+  if (r.min === r.max) return `${formatNumber(r.min)}${NBSP}zł`;
   return `${formatNumber(r.min)}–${formatNumber(r.max)}${NBSP}zł`;
 }
 

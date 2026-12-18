@@ -1,6 +1,6 @@
 import { addCalendarMonths, addFractionalMonths, earlier } from './dates';
 import { getSchedule } from './schedule';
-import type { Forecast, ForecastHorizon, GarageState, ServiceItem, Vehicle } from './types';
+import type { Forecast, ForecastHorizon, GarageState, PriceRange, ServiceItem, Vehicle } from './types';
 
 const MAX_OCCURRENCES = 24;
 
@@ -14,35 +14,60 @@ function nextAfter(item: ServiceItem, vehicle: Vehicle, from: Date): Date | null
   return earlier(byKm, byTime);
 }
 
-/** How many times the item needs replacing within the horizon. */
-function occurrences(item: ServiceItem, vehicle: Vehicle, today: Date, end: Date): number {
-  if (item.kind === 'inspect') return item.replacementFlagged ? 1 : 0;
+/** Due dates of the item within the horizon. */
+function occurrences(item: ServiceItem, vehicle: Vehicle, today: Date, end: Date): Date[] {
+  if (item.kind === 'inspect') return item.replacementFlagged ? [today] : [];
 
   const first = getSchedule(item, vehicle, today).dueDate;
-  let count = 0;
+  const dates: Date[] = [];
   // An overdue item is due now, not in the past.
   let date: Date | null = first && first < today ? today : first;
-  while (date && date <= end && count < MAX_OCCURRENCES) {
-    count += 1;
+  while (date && date <= end && dates.length < MAX_OCCURRENCES) {
+    dates.push(date);
     date = nextAfter(item, vehicle, date);
   }
-  return count;
+  return dates;
+}
+
+export type ForecastItem = {
+  itemId: string;
+  name: string;
+  count: number;
+  firstDate: Date;
+  parts: PriceRange;
+  service: PriceRange;
+};
+
+/** Each item expected within the horizon, with its cost (standard tier), soonest first. */
+export function getForecastItems(state: GarageState, today: Date, horizonMonths: ForecastHorizon): ForecastItem[] {
+  const end = addCalendarMonths(today, horizonMonths);
+  const result: ForecastItem[] = [];
+  for (const item of state.items) {
+    const dates = occurrences(item, state.vehicle, today, end);
+    const n = dates.length;
+    if (n === 0) continue;
+    const { standard } = item.priceTiers;
+    result.push({
+      itemId: item.id,
+      name: item.name,
+      count: n,
+      firstDate: dates[0]!,
+      parts: { min: n * standard.min, max: n * standard.max },
+      service: { min: n * (standard.min + item.laborCost.min), max: n * (standard.max + item.laborCost.max) },
+    });
+  }
+  return result.sort((a, b) => a.firstDate.getTime() - b.firstDate.getTime());
 }
 
 /** Expected replacements and their cost (standard tier) within the horizon. Inspections are excluded. */
 export function getForecast(state: GarageState, today: Date, horizonMonths: ForecastHorizon): Forecast {
-  const end = addCalendarMonths(today, horizonMonths);
   const result: Forecast = { replacements: 0, parts: { min: 0, max: 0 }, service: { min: 0, max: 0 } };
-
-  for (const item of state.items) {
-    const n = occurrences(item, state.vehicle, today, end);
-    if (n === 0) continue;
-    const { standard } = item.priceTiers;
-    result.replacements += n;
-    result.parts.min += n * standard.min;
-    result.parts.max += n * standard.max;
-    result.service.min += n * (standard.min + item.laborCost.min);
-    result.service.max += n * (standard.max + item.laborCost.max);
+  for (const f of getForecastItems(state, today, horizonMonths)) {
+    result.replacements += f.count;
+    result.parts.min += f.parts.min;
+    result.parts.max += f.parts.max;
+    result.service.min += f.service.min;
+    result.service.max += f.service.max;
   }
   return result;
 }

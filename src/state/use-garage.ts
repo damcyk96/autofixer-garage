@@ -4,7 +4,7 @@ import { loadFleet } from '@/data/load-garage';
 import { type CustomItemInput, parseCustomItem } from '@/domain/custom-item';
 import { toIsoDate } from '@/domain/dates';
 import { activeCar, fleetReducer } from '@/domain/fleet-reducer';
-import { getForecast } from '@/domain/forecast';
+import { getForecast, getForecastItems } from '@/domain/forecast';
 import { canUndo as canUndoEvent } from '@/domain/garage-reducer';
 import { getAttentionCount, getNextStep, getSchedules } from '@/domain/schedule';
 import { getTimeline } from '@/domain/timeline';
@@ -46,6 +46,7 @@ export function useGarage(horizon: ForecastHorizon) {
   const nextStep = useMemo(() => getNextStep(schedules), [schedules]);
   const attentionCount = useMemo(() => getAttentionCount(schedules), [schedules]);
   const forecast = useMemo(() => getForecast(state, today, horizon), [state, today, horizon]);
+  const forecastItems = useMemo(() => getForecastItems(state, today, horizon), [state, today, horizon]);
   const timeline = useMemo(
     () => getTimeline(schedules, state.vehicle, today, horizon),
     [schedules, state.vehicle, today, horizon],
@@ -95,6 +96,7 @@ export function useGarage(horizon: ForecastHorizon) {
     nextStep,
     attentionCount,
     forecast,
+    forecastItems,
     timeline,
     history,
     markReplaced,

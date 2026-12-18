@@ -7,9 +7,10 @@ import { fonts } from '@/theme/tokens';
 const FALLBACK_GLYPHS: Record<string, string> = {
   'chevron.right': '›',
   pencil: '✎',
+  plus: '+',
 };
 
-type Props = { name: 'chevron.right' | 'pencil'; size: number; color: string };
+type Props = { name: 'chevron.right' | 'pencil' | 'plus'; size: number; color: string };
 
 export function Icon({ name, size, color }: Props) {
   const fallback = (

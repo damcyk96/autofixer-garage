@@ -7,7 +7,7 @@ import {
   useBottomSheetSpringConfigs,
 } from '@gorhom/bottom-sheet';
 import { forwardRef, useCallback, useState } from 'react';
-import { Text, View } from 'react-native';
+import { Keyboard, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PressableScale } from '@/components/pressable-scale';
@@ -41,6 +41,8 @@ export const OdometerSheet = forwardRef<BottomSheetModal, Props>(function Odomet
       return;
     }
     haptics.success();
+    // A focused input keeps the sheet's keyboard handling active and can block the dismiss.
+    Keyboard.dismiss();
     onSave(result.km);
     dismiss();
   };
