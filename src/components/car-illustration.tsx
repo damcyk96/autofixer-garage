@@ -30,9 +30,15 @@ function Wheel({ cx, cy }: { cx: number; cy: number }) {
  * Side-profile liftback, drawn in SVG so it stays crisp and themable.
  * Intentionally badge-free: it represents "your car", not a brand asset.
  */
+export const CAR_VIEWBOX = { width: 400, height: 150 } as const;
+
+export function carHeight(width: number): number {
+  return (width * CAR_VIEWBOX.height) / CAR_VIEWBOX.width;
+}
+
 export function CarIllustration({ width }: { width: number }) {
   return (
-    <Svg width={width} height={(width * 150) / 400} viewBox="0 0 400 150">
+    <Svg width={width} height={carHeight(width)} viewBox="0 0 400 150">
       <Defs>
         <LinearGradient id="body" x1="0" y1="0" x2="0" y2="1">
           <Stop offset="0" stopColor="#E4E7EC" />

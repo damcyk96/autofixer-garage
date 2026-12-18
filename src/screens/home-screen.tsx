@@ -9,6 +9,7 @@ import { OdometerStatus } from '@/components/odometer-status';
 import { PlanList } from '@/components/plan-list';
 import { Plate } from '@/components/plate';
 import type { ForecastHorizon } from '@/domain/types';
+import { ServiceSheet } from '@/features/service-sheet/service-sheet';
 import { useGarage } from '@/state/use-garage';
 import { springs, stagger } from '@/theme/motion';
 import { colors, space, type } from '@/theme/tokens';
@@ -26,11 +27,13 @@ export function HomeScreen() {
   const [horizon] = useState<ForecastHorizon>(12);
   const garage = useGarage(horizon);
   const { vehicle, schedules, nextStep, attentionCount, forecast, today } = garage;
-  const [, setOpenItemId] = useState<string | null>(null);
+  const [openItemId, setOpenItemId] = useState<string | null>(null);
 
   const rest = schedules.filter((s) => s.item.id !== nextStep?.item.id);
+  const openSchedule = schedules.find((s) => s.item.id === openItemId) ?? null;
 
   return (
+    <>
     <ScrollView
       style={{ flex: 1, backgroundColor: colors.background }}
       contentInsetAdjustmentBehavior="automatic"
@@ -63,5 +66,13 @@ export function HomeScreen() {
         <ForecastLine forecast={forecast} horizon={horizon} />
       </Animated.View>
     </ScrollView>
+    <ServiceSheet
+      schedule={openSchedule}
+      today={today}
+      onReplaced={garage.markReplaced}
+      onInspected={garage.markInspected}
+      onDismiss={() => setOpenItemId(null)}
+    />
+    </>
   );
 }
